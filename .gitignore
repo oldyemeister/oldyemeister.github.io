@@ -17,4 +17,5 @@ UofT_Logo.svg_-e1418677958967.png
 # Local reference images, visual QA captures, and recoverable cleanup archives.
 /screenshots/
 /docs/screenshots/
+/references/analysis/**/*.jpg
 /.local-archive/

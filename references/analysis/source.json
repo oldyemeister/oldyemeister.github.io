@@ -1,0 +1,11 @@
+{
+  "source": "C:\\Users\\jacky\\Documents\\Codex\\2026-10-27\\prepare-this-windows-pc-for-analyzing\\outputs\\game-ui-rea\\references\\videos\\2026-10-27 22-15-06.mp4",
+  "sha256": "6b3496b0feb1651e7060726e843c398f97f9653576882814ac44cf99d5758dd0",
+  "duration_s": 256.716667,
+  "width": 2560,
+  "height": 1440,
+  "rate": "60/1",
+  "time_base": "1/60",
+  "audio": "48kHz; not perceptually audited",
+  "method": "PyAV seek followed by decode to first frame at or after requested timestamp"
+}
