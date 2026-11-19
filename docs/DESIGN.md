@@ -501,7 +501,7 @@ on another pass. Initial anchors and restored/reloaded pages already past the
 completion point suppress both shines. Turning on reduced motion cancels active
 and pending shines and shows the solid frame immediately; no-JS uses the same
 finished card. New timings live in `SCROLL_ANIMATION.education` alongside the
-unchanged ribbon settings. Requirements: [EDUCATION-MOTION-TASK.md](EDUCATION-MOTION-TASK.md).
+unchanged ribbon settings.
 
 The band no longer stops flat at the section boundary. Both Education masks
 extend above the section (160 of 1400 desktop units, 120 of 1700 phone units),

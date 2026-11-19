@@ -19,3 +19,11 @@ UofT_Logo.svg_-e1418677958967.png
 /docs/screenshots/
 /references/analysis/**/*.jpg
 /.local-archive/
+
+# Local design archives, reviews, and task plans.
+/persona4-golden-analysis.zip
+/review-shots/
+/site-review.md
+/docs/SITE-REVIEW.md
+/docs/*-TASK.md
+/docs/superpowers/plans/
