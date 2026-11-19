@@ -1,6 +1,7 @@
 // Decorate the already-rendered pages so both designs share content and assets.
 // Used by the local preview and production static builds. `ui` is the ui: block
 // from _data/content.yml, which supplies every label this file inserts.
+import { SCROLL_ANIMATION } from '../../assets/js/scroll-animation-config.js';
 import { redesignContent } from './redesign.mjs';
 import { replaceRequired } from './anchors.mjs';
 
@@ -92,6 +93,30 @@ function headAssets(home, redesign, game, errorPage) {
       ${homeSheet('about-title', redesign)}
       ${homeSheet('fullscreen-scaling', redesign)}
       ${home ? `<script>
+        if (document.documentElement.classList.contains('persona-root')) {
+          document.documentElement.classList.add('poster-pending');
+          document.addEventListener('DOMContentLoaded', async () => {
+            const reveal = () => document.documentElement.classList.remove('poster-pending');
+            // Only wait for the opening artwork. Later sections can load independently.
+            const sources = new Set(Array.from(document.querySelectorAll('#home svg image'),
+              image => image.getAttribute('href')).filter(Boolean));
+            try {
+              await Promise.allSettled([window.personaPosterSeam, document.fonts?.ready,
+                ...Array.from(sources, src => {
+                  const image = new Image();
+                  image.src = src;
+                  return image.decode();
+                })]);
+            } finally {
+              requestAnimationFrame(reveal);
+            }
+          }, { once: true });
+        }
+        // Match the header and poster before the scroll module measures them.
+        const posterWidth = matchMedia('(max-width: 899px)').matches ? innerWidth * 1.5 : 1440;
+        document.documentElement.style.setProperty('--hero-circle-scale', '${SCROLL_ANIMATION.heroBackdrop.scale}');
+        document.documentElement.style.setProperty('--hero-circle-lift-svg',
+          (-${SCROLL_ANIMATION.heroBackdrop.liftPx} * 796 / posterWidth) + 'px');
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           document.documentElement.classList.add('about-scroll-pending');
           window.aboutScrollFallback = setTimeout(() => document.documentElement.classList.remove('about-scroll-pending'), 2000);

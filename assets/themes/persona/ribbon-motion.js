@@ -8,6 +8,8 @@ window.createPersonaRibbonMotion = ({ nav, paths, bands, groupSize, links, hints
   const CLOSE_MS = 360;
   const clamp = x => Math.max(0, Math.min(1, x));
   const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+  // Only the header (including its calendar) and keyboard HUD consume this value.
+  const chrome = document.querySelectorAll('.site-header, .persona-hud');
   let current;
   let velocity = [];
   let frame = 0;
@@ -42,7 +44,7 @@ window.createPersonaRibbonMotion = ({ nav, paths, bands, groupSize, links, hints
       width: p.width * .55, bow: 0, alpha: p.alpha * (core(i) ? 0 : .7) }));
   }
   function paint() {
-    document.body.style.setProperty('--menu-chrome-progress', current.chrome);
+    for (const element of chrome) element.style.setProperty('--menu-chrome-progress', current.chrome);
     current.bands.forEach(({ x, width, bow, alpha }, i) => {
       const right = x + width;
       // Continuous curved edges, with tangent continuity at the middle.
@@ -112,18 +114,23 @@ window.createPersonaRibbonMotion = ({ nav, paths, bands, groupSize, links, hints
       const before = current;
       // Cubic Hermite interpolation preserves velocity when interrupted and
       // lands with zero velocity. A fresh entrance decelerates from the edge.
-      const mix = (a, b, v = 0) => (2*t**3 - 3*t*t + 1)*a
-        + (t**3 - 2*t*t + t)*v*duration + (-2*t**3 + 3*t*t)*b;
+      const arrival = smooth(t);
+      const tangent = t * (1 - t) ** 2 * duration;
+      const fanEnvelope = Math.sin(Math.PI * t) ** 2;
+      const fresh = open && wasHidden;
       const nextBands = from.bands.map((p, i) => {
         const q = to[i], v = initialVelocity[i];
-        const fresh = open && wasHidden;
-        const value = key => mix(p[key], q[key], v?.[key] ?? (fresh ? 3*(q[key]-p[key])/duration : 0));
+        const value = key => {
+          const delta = q[key] - p[key];
+          const speed = v?.[key] ?? (fresh ? 3 * delta / duration : 0);
+          return p[key] + arrival * delta + tangent * speed;
+        };
         // Fringe ribbons separate while the core gathers. The gap envelope
         // has zero velocity at both ends, so it never pops on or off.
         const distanceFromCore = i < groupSize ? i - groupSize + 1 : i - groupSize;
-        const fan = distanceFromCore * fanGap * Math.sin(Math.PI*t)**2;
+        const fan = distanceFromCore * fanGap * fanEnvelope;
         return { x: value('x') + fan, width: Math.max(.1, value('width')),
-          bow: value('bow') + (open ? 0 : (i < groupSize ? -1 : 1)*bend*Math.sin(Math.PI*t)**2),
+          bow: value('bow') + (open ? 0 : (i < groupSize ? -1 : 1)*bend*fanEnvelope),
           alpha: clamp(value('alpha')) };
       });
       const labelReveal = open ? smooth((t - .42) / .48) : smooth(t / .38);
@@ -136,8 +143,11 @@ window.createPersonaRibbonMotion = ({ nav, paths, bands, groupSize, links, hints
         waves: toward(from.waves, Number(open), waveReveal),
         chrome: toward(from.chrome, Number(open), smooth(t)),
         amount: toward(from.amount, Number(open), t) };
-      if (dt > 0) velocity = nextBands.map((p, i) => Object.fromEntries(
-        ['x', 'width', 'bow', 'alpha'].map(key => [key, (p[key] - before.bands[i][key]) / dt])));
+      if (dt > 0 && t < 1) velocity = nextBands.map((p, i) => {
+        const prior = before.bands[i];
+        return { x: (p.x - prior.x) / dt, width: (p.width - prior.width) / dt,
+          bow: (p.bow - prior.bow) / dt, alpha: (p.alpha - prior.alpha) / dt };
+      });
       paint();
       if (t < 1) frame = requestAnimationFrame(tick);
       else { frame = 0; previousTime = undefined; velocity = []; if (!open) nav.hidden = true; }

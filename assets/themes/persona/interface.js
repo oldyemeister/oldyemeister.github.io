@@ -39,6 +39,7 @@
       visual.className = 'kinetic-label';
       visual.setAttribute('aria-hidden', 'true');
       node.textContent.split(/(\s+)/).forEach(word => {
+        if (!word) return;
         if (/^\s+$/.test(word)) { visual.append(word); return; }
         const group = document.createElement('span');
         group.className = 'kinetic-word';

@@ -4,7 +4,7 @@ import { stripeFanGeometry } from './about-stripe-fan.js';
 import { shockwaveArrivalDelay } from './about-stripe-kick.js';
 import { SCROLL_ANIMATION as settings } from './scroll-animation-config.js';
 import './education-ribbon.js';
-import './about-stripe-tails.js';
+import { firstStripePaint } from './about-stripe-tails.js';
 import { aboutScrollProgress, aboutOuterRing, aboutRibbonProgress, aboutStripesProgress, educationDecorProgress } from './about-scroll-progress.js';
 // Scroll-linked presence: reversible, with no timers or hidden-content gate.
 (() => {
@@ -175,6 +175,9 @@ import { aboutScrollProgress, aboutOuterRing, aboutRibbonProgress, aboutStripesP
       geometryObserver.observe(about);
     }
   }
+  // At DOMContentLoaded the circle continuation has been aligned. The mask
+  // edge is asynchronous because tracing it needs decoded image pixels.
+  window.personaPosterSeam = firstStripePaint;
   const pictureRow = about?.querySelector('.about-picture-placeholders');
   const pictureFrames = [...(about?.querySelectorAll('.about-picture-frame') || [])];
   const rings = about?.querySelector('.about-growing-rings');

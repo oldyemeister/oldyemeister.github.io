@@ -299,8 +299,23 @@ async function bundleStyles(html) {
   if (links.length < 2) return html;
   const parts = [];
   for (const [, sitePath] of links) {
-    const css = (await assetContent(sitePath)).replace(/url\((['"]?)(?!data:|#|\/|https?:)([^'")]+)\1\)/g,
+    let css = (await assetContent(sitePath)).replace(/url\((['"]?)(?!data:|#|\/|https?:)([^'")]+)\1\)/g,
       (_, quote, url) => `url(${quote}${new URL(url, `https://site${sitePath}`).pathname}${quote})`);
+    if (sitePath === '/assets/themes/persona/style.css' && head.includes('/hero-poster.css')) {
+      // The poster wraps to the metrics of this small display face on phones.
+      const fontPath = '/assets/themes/persona/fonts/slim-latin.woff';
+      const font = await readFile(resolve(destination, fontPath.slice(1)));
+      css = css.replace(fontPath, `data:font/woff;base64,${font.toString('base64')}`);
+    }
+    // Ship the yellow silhouettes with the render-blocking stylesheet. A missing
+    // mask is transparent, exposing the full blue sky during a cold load.
+    if (sitePath.endsWith('/hero-poster.css') || sitePath.endsWith('/education-settings.css')) {
+      const masks = css.matchAll(/url\(["'](\/assets\/themes\/persona\/images\/revival\/(?:education-)?mask-(?:desktop|mobile)\.svg)\?v=\d+["']\)/g);
+      for (const [reference, maskPath] of [...masks]) {
+        const mask = await readFile(resolve(destination, maskPath.slice(1)));
+        css = css.replace(reference, `url("data:image/svg+xml;base64,${mask.toString('base64')}")`);
+      }
+    }
     parts.push(`/* ${sitePath} */\n${css}`);
   }
   const bundle = parts.join('\n');

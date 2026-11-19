@@ -43,8 +43,31 @@
   });
   // Land on a #section instantly: smooth scrolling would otherwise show the
   // top of the page first, then scroll down to the section.
-  if (location.hash) {
+  const home = root.classList.contains('persona-root') &&
+    (location.pathname === '/' || location.pathname === '/persona/');
+  const reloadingHome = home && performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  if (home) {
+    // A streamed page can still be too short when the browser first restores
+    // its scroll offset. Save it on this history entry, including zero.
+    const savedY = history.state?.personaHomeScrollY;
+    addEventListener('pagehide', () => {
+      history.replaceState({ ...history.state, personaHomeScrollY: scrollY }, '');
+    });
+    if (reloadingHome && Number.isFinite(savedY)) {
+      const restore = () => {
+        if (Math.abs(scrollY - savedY) > 1) window.scrollTo({ top: savedY, behavior: 'instant' });
+      };
+      const cancel = new AbortController();
+      const options = { once: true, signal: cancel.signal };
+      for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+        addEventListener(event, () => cancel.abort(), { ...options, passive: true });
+      }
+      document.addEventListener('DOMContentLoaded', restore, options);
+      addEventListener('pageshow', () => { restore(); cancel.abort(); }, options);
+    }
+  }
+  if (location.hash || reloadingHome) {
     root.style.scrollBehavior = 'auto';
-    addEventListener('load', () => setTimeout(() => root.style.removeProperty('scroll-behavior'), 0), { once: true });
+    addEventListener('pageshow', () => requestAnimationFrame(() => root.style.removeProperty('scroll-behavior')), { once: true });
   }
 })();

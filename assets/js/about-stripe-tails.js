@@ -84,7 +84,7 @@ export function stripeTailPath(stripes, scale = 1, {
 }
 
 // Browser wiring.
-if (typeof document !== 'undefined') (() => {
+export const firstStripePaint = typeof document !== 'undefined' && (() => {
   const about = document.querySelector('body.persona-design.page-home #about');
   const artwork = about?.querySelector('.about-sky-base');
   const tails = document.querySelector('body.persona-design.page-home #education > .about-stripe-tails');
@@ -171,5 +171,6 @@ if (typeof document !== 'undefined') (() => {
   addEventListener('resize', schedule, { passive: true });
   if (typeof ResizeObserver === 'function') new ResizeObserver(schedule).observe(about);
   document.fonts?.ready.then(schedule);
-  schedule();
+  // Let the opening poster share the first completed seam calculation.
+  return new Promise(resolve => requestAnimationFrame(() => resolve(update())));
 })();

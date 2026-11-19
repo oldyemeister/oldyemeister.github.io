@@ -92,11 +92,10 @@ export function redesignContent(html, projectData = {}) {
     `<div class="hero-top-extension" aria-hidden="true">${headerArt}</div>`, 'the hero top extension');
   // Adapted Revival silhouettes: offscreen sweeps and a portfolio circuit card.
   // CSS uses their alpha as a mask so the existing yellow token remains intact.
-  const maskArt = variant => `<div class="about-sky-mask about-sky-mask--${variant}" aria-hidden="true"></div>`;
   const clouds = heroArt.match(/<g class="hero-sky-clouds">[\s\S]*?<\/g>/)?.[0];
   if (!clouds) throw new Error('Persona template: expected reusable sky clouds.');
   html = replaceRequired(html, /<section[^>]*id="about"[^>]*>/,
-    opening => `${opening}<div class="about-sky-base about-sky-texture" aria-hidden="true"><svg viewBox="0 0 1440 1486" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(-80 0) scale(1.5)">${clouds}</g></svg></div>${maskArt('desktop')}${maskArt('mobile')}`, 'the About sky mask');
+    opening => `${opening}<div class="about-sky-base about-sky-texture" aria-hidden="true"><svg viewBox="0 0 1440 1486" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="translate(-80 0) scale(1.5)">${clouds}</g></svg></div><div class="about-sky-mask" aria-hidden="true"></div>`, 'the About sky mask');
   // The oversized serif echo is artwork; the original h2 remains the heading.
   // The silhouette separates the warm lettering from the sky-only CRT shadow.
   if (projectData.about?.heading) {

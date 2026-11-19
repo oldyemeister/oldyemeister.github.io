@@ -52,6 +52,11 @@ body.persona-design #home .hero-reference-art {
   user-select: none;
 }
 
+/* Keep all opening layers measurable while the circle and stripe extensions
+   are being fitted across the Hero/About boundary. Reveal in one paint. */
+html.persona-root.poster-pending { background: var(--palette-yellow); }
+html.poster-pending body.persona-design.page-home { opacity: 0; }
+
 /* Sky is deliberately bluer than the teal used in the original rainbow bands. */
 body.persona-design {
   --hero-sky: #04C4EB;
@@ -549,7 +554,6 @@ body.persona-design #about > .about-sky-mask {
   mask-position: center top;
   mask-repeat: no-repeat;
 }
-body.persona-design #about > .about-sky-mask--mobile { display: none; }
 body.persona-design #about > .about-corner-ribbons { z-index: 3; }
 body.persona-design #about > :is(.content-shell, .about-picture-placeholders) { z-index: 4; }
 /* Narrow pads protect copy wherever a curved opening passes beneath it. */
@@ -561,8 +565,6 @@ body.persona-design #about > .content-shell :is(h2, .section-body) {
   body.persona-design #about {
     --about-sky-mask-image: url("/assets/themes/persona/images/revival/mask-mobile.svg?v=2");
   }
-  body.persona-design #about > .about-sky-mask--desktop { display: none; }
-  body.persona-design #about > .about-sky-mask--mobile { display: block; }
 }
 
 /* About's quieter Revival composition. Keep legacy nodes available for rollback
@@ -638,4 +640,11 @@ body.persona-design #about.about-flowers-running .about-flower-spin { animation-
 }
 @media (prefers-reduced-motion: reduce) {
   body.persona-design #about .about-flower-spin { animation: none; }
+}
+
+/* Hold the scenery behind the pause menu at its current animation frame.
+   Closing the menu returns control to each section's visibility rules. */
+body.persona-design.navigation-open :is(.hero-cloud, .hero-flower-spin,
+    .about-flower-spin, .hero-ambient-orb, .crt-sweep, .crt-noise, .crt-flicker) {
+  animation-play-state: paused !important;
 }
