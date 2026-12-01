@@ -84,7 +84,37 @@
     settings.append(section.querySelector('.imu-toolbar'), section.querySelector('.imu-axis-controls'));
     // Keep help last so disclosure never moves an input during a click.
     if (help) settings.append(help);
+  } else if (help && section.matches('.dk-play-section')) {
+    const hud = document.querySelector('.persona-hud');
+    if (hud) {
+      hud.prepend(...help.querySelectorAll('.hud-game-key'));
+      help.remove();
+      const visibility = new IntersectionObserver(([entry]) => {
+        hud.classList.toggle('dk-keys-visible', entry.isIntersecting);
+      });
+      visibility.observe(cabinet);
+    }
   } else if (help) television.after(help);
+  if (section.matches('.dk-play-section')) {
+    const dock = document.createElement('div');
+    dock.className = 'dk-controller-dock';
+    const controls = television.querySelector('.dk-controls');
+    const dpad = controls.querySelector('.dk-move-controls');
+    const jumpButton = controls.querySelector('[data-dk-jump]');
+    controls.className = 'dk-gamepad';
+    controls.setAttribute('role', 'group');
+    controls.replaceChildren(dpad, jumpButton);
+    jumpButton.innerHTML = '<span aria-hidden="true">A</span><small>JUMP</small>';
+    dock.append(controls, section.querySelector('[data-dk-message]'));
+    const byline = section.closest('.game-entry').querySelector('.collaborator-byline');
+    const mobile = matchMedia('(width < 768px)');
+    function placeController() {
+      if (mobile.matches) section.after(dock);
+      else byline.after(dock);
+    }
+    placeController();
+    mobile.addEventListener('change', placeController);
+  }
   // Layout-only sizing: intrinsic game coordinates and event targets stay intact.
   const entry = television.closest('.game-entry');
   const intro = entry?.querySelector('.laser-intro');

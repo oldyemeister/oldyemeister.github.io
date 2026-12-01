@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { flowerPetals, whiteFlower } from './flower.mjs';
 import { playBadge } from './play-badge.mjs';
 import { replaceRequired } from './anchors.mjs';
@@ -14,6 +15,26 @@ export function redesignContent(html, projectData = {}) {
   }
   // Persona-only decorative short names; the real case-study h1 stays intact.
   const pageClass = html.match(/<body class="page-([^" ]+)"/)?.[1];
+  if (pageClass === 'donkey-kong' && html.includes('class="page-section section-muted laser-notes"')) {
+    const logo = readFileSync(new URL('./donkey-kong-logo.svg', import.meta.url), 'utf8');
+    html = replaceRequired(html, /<h1>([^<]+)<\/h1>/,
+      (_, title) => `<h1><span class="sr-only">${title}</span>${logo}</h1>`,
+      'the Donkey Kong project title');
+    html = replaceRequired(html, /<div>\s*<p class="laser-description">[^<]*<\/p>\s*<p class="laser-objective">[^<]*<\/p>\s*<\/div>/,
+      '', 'the Donkey Kong intro copy');
+    // Keep the message node available for pause, victory, and load errors.
+    html = replaceRequired(html, /(<p class="game-message" data-dk-message>)[^<]*(<\/p>)/,
+      (_, open, close) => open + close, 'the Donkey Kong ready message');
+    html = replaceRequired(html, /(<script type="application\/json" id="donkey-kong-content">[\s\S]*?"ready":\s*)"(?:\\.|[^"\\])*"/,
+      (_, prefix) => prefix + '""', 'the Donkey Kong running message');
+    html = replaceRequired(html, /<p class="game-implementation-note">[^<]*<\/p>/,
+      '', 'the Donkey Kong implementation caption');
+    html = html.replace(/(<div class="content-shell footer-inner">)\s*<p>[^<]*<\/p>/, '$1');
+    const notes = readFileSync(new URL('./donkey-kong.html', import.meta.url), 'utf8');
+    html = replaceRequired(html, /<section class="page-section section-muted laser-notes">[\s\S]*?<\/section>/,
+      () => notes, 'the Donkey Kong engineering notes');
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/themes/persona/donkey-kong.css">\n</head>');
+  }
   const shortTitle = { 'rf-receiver': 'RF Receiver', aps380: 'ACC' }[pageClass];
   if (shortTitle && html.includes('<header class="case-study-hero">')) {
     html = replaceRequired(html, '<header class="case-study-hero">',

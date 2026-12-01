@@ -1,5 +1,7 @@
-import { WIDTH, HEIGHT, TICK_RATE, createMask, createGame, setControl, jump, tick, resetGame, setPaused } from './donkey-kong-engine.js';
+import { WIDTH, HEIGHT, TICK_RATE, playerGrounded, createMask, createGame, setControl, jump, tick, resetGame, setPaused } from './donkey-kong-engine.js';
 import { createViewportLoop } from './viewport-loop.js';
+
+import { FRAME_INTERVAL_MS } from './donkey-kong-sprite.js';
 
 const canvas = document.querySelector('[data-donkey-kong-canvas]');
 if (!canvas) throw new Error('Donkey Kong canvas is missing.');
@@ -20,6 +22,7 @@ const assets = {};
 let game;
 let previousTime = performance.now();
 let accumulator = 0;
+let walkingMs = 0;
 
 function loadImage(name, source) {
   return new Promise((resolve, reject) => {
@@ -61,8 +64,9 @@ function render() {
   if (game.player.facing < 0) {
     context.translate(Math.round(game.player.x) * 2 + 16, 0);
     context.scale(-1, 1);
-    context.drawImage(assets.mario, Math.round(game.player.x), Math.round(game.player.y));
-  } else context.drawImage(assets.mario, Math.round(game.player.x), Math.round(game.player.y));
+  }
+  const wideStride = !playerGrounded(game) || (walkingMs > 0 && Math.floor(walkingMs / FRAME_INTERVAL_MS) % 2 === 0);
+  context.drawImage(wideStride ? assets.mario : assets.marioStep, Math.round(game.player.x), Math.round(game.player.y));
   context.restore();
   if (game.status === 'won') context.drawImage(assets.win, 202, 18);
 }
@@ -109,6 +113,7 @@ function pause(paused) {
 function reset() {
   if (!game) return;
   resetGame(game);
+  walkingMs = 0;
   accumulator = 0;
   previousTime = performance.now();
   updateInterface();
@@ -121,7 +126,11 @@ function animate(time) {
   previousTime = time;
   accumulator += elapsed;
   while (accumulator >= 1 / TICK_RATE) {
+    const previousX = game.player.x;
     tick(game);
+    const walking = game.status === 'running' && game.player.direction !== 0 &&
+      game.player.x !== previousX && playerGrounded(game);
+    walkingMs = walking ? walkingMs + 1000 / TICK_RATE : 0;
     accumulator -= 1 / TICK_RATE;
   }
   render();
@@ -176,7 +185,7 @@ elements.resume.addEventListener('click', () => pause(false));
 
 Promise.all([
   loadImage('background', labels.background), loadImage('mario', labels.mario),
-  loadImage('barrel', labels.barrel), loadImage('win', labels.win)
+  loadImage('marioStep', labels.marioStep), loadImage('barrel', labels.barrel), loadImage('win', labels.win)
 ]).then(() => {
   game = createGame(maskFromBackground(assets.background));
   updateInterface();

@@ -139,19 +139,24 @@ test('barrels are forced down when they reach a platform edge', () => {
 test('both barrels keep moving through the original board route', async () => {
   const game = createGame(await originalMapMask());
   Object.assign(game.player, { x: 150, y: -10000 });
-  let secondSpawned = false;
+  const firstRoute = [];
+  let secondAge = 0;
   let longestStop = 0;
   let stoppedTicks = 0;
   let previous = `${game.barrels[0].x},${game.barrels[0].y}`;
   for (let count = 0; count < 3000; count += 1) {
     tick(game);
-    secondSpawned ||= game.barrels[1].active;
+    const [first, second] = game.barrels;
+    firstRoute.push([first.x, first.y, first.rotation]);
+    if (second.active) {
+      assert.deepEqual([second.x, second.y, second.rotation], firstRoute[secondAge++]);
+    }
     const current = `${game.barrels[0].x},${game.barrels[0].y}`;
     stoppedTicks = current === previous ? stoppedTicks + 1 : 0;
     longestStop = Math.max(longestStop, stoppedTicks);
     previous = current;
   }
-  assert.equal(secondSpawned, true);
+  assert.ok(secondAge > 1500);
   assert.ok(longestStop < 3, `barrel stopped for ${longestStop} ticks`);
 });
 

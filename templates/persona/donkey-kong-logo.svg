@@ -1,0 +1,35 @@
+<svg class="dk-wordmark" viewBox="0 0 242 160" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="dk-D" d="M0 0H17L24 7V25L17 32H0ZM8 7V25H14L16 23V9L14 7Z"/>
+    <path id="dk-O" d="M7 0H22L29 7V25L22 32H7L0 25V7Z"/>
+    <path id="dk-N" d="M0 32V0H8L16 15V0H24V32H16L8 17V32Z"/>
+    <path id="dk-K" d="M0 0H8V13L16 0H25L15 16L26 32H16L8 20V32H0Z"/>
+    <path id="dk-E" d="M0 0H23V7H8V12H20V19H8V25H23V32H0Z"/>
+    <path id="dk-Y" d="M0 0H9L14 12L19 0H28L18 21V32H10V21Z"/>
+    <path id="dk-G" d="M6 0H20L24 4V10H16V7H10L8 9V23L10 25H16V20H12V14H24V27L19 32H6L0 26V6Z"/>
+    <path id="dk-star" d="m14.5 4.5 3.4 7.1 7.8 1-5.7 5.5 1.4 7.8-6.9-3.8-7 3.8 1.4-7.8-5.6-5.5 7.8-1Z"/>
+    <g id="dk-logo-top">
+      <use href="#dk-D"/><use href="#dk-O" x="30"/><use href="#dk-N" x="65"/>
+      <use href="#dk-K" x="95"/><use href="#dk-E" x="127"/><use href="#dk-Y" x="156"/>
+    </g>
+    <g id="dk-logo-base">
+      <use href="#dk-K"/><use href="#dk-O" x="32"/><use href="#dk-N" x="67"/><use href="#dk-G" x="97"/>
+    </g>
+    <g id="dk-title-rows">
+      <use href="#dk-logo-top"/>
+      <use href="#dk-logo-base" x="34" y="42"/>
+    </g>
+  </defs>
+  <!-- Flat 3-bit colors from the FPGA game. Both rows share one letter scale. -->
+  <g transform="rotate(-5 121 64) translate(15 25) skewX(-4) scale(1.18)"
+     stroke-linejoin="round" paint-order="stroke fill" fill-rule="evenodd">
+    <use href="#dk-title-rows" y="2" fill="#000" stroke="#000" stroke-width="7"/>
+    <use href="#dk-title-rows" fill="#f00" stroke="#ff0" stroke-width="3"/>
+    <g fill="#fff" stroke="#000" stroke-width="2">
+      <use href="#dk-star" x="30"/>
+      <use href="#dk-star" x="66" y="42"/>
+    </g>
+  </g>
+  <rect x="60" y="134" width="122" height="22" rx="11" fill="#141416"/>
+  <text x="121" y="149" fill="#fff000" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold" letter-spacing="1.4">FPGA VERSION</text>
+</svg>

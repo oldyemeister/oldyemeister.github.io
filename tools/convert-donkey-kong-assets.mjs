@@ -104,12 +104,21 @@ function winGraphic() {
 await mkdir(output, { recursive: true });
 const background = await mif('map320magenta.mif');
 const mario = await mif('mariorunninggreen.mif');
+// The companion artwork uses the original bottom-up, 24-bit 16×16 BMP format.
+const stepBitmap = await readFile(resolve(root, 'tools/sprites/mariorunning_step.bmp'));
+const pixelOffset = stepBitmap.readUInt32LE(10);
+const marioStep = Uint8Array.from({ length: 256 }, (_, index) => {
+  const offset = pixelOffset + ((15 - Math.floor(index / 16)) * 16 + index % 16) * 3;
+  const [b, g, r] = stepBitmap.subarray(offset, offset + 3);
+  return (r >> 7) * 4 + (g >> 7) * 2 + (b >> 7);
+});
 const barrel = await mif('barrel.mif');
 const win = winGraphic();
 
 await Promise.all([
   writeFile(resolve(output, 'donkey-kong-background.png'), png(320, 240, background)),
   writeFile(resolve(output, 'donkey-kong-mario.png'), png(16, 16, mario, true)),
+  writeFile(resolve(output, 'donkey-kong-mario-step.png'), png(16, 16, marioStep, true)),
   writeFile(resolve(output, 'donkey-kong-barrel.png'), png(12, 12, barrel, true)),
   writeFile(resolve(output, 'donkey-kong-win.png'), png(win.width, win.height, win.pixels, true))
 ]);

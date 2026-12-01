@@ -114,7 +114,7 @@
       // DK initializes asynchronously; warm its required images before importing.
       if (donkey) {
         const assets = JSON.parse(document.querySelector('#donkey-kong-content').textContent);
-        await Promise.all(['background', 'mario', 'barrel', 'win'].map(key => {
+        await Promise.all(['background', 'mario', 'marioStep', 'barrel', 'win'].map(key => {
           const image = new Image();
           image.src = assets[key];
           return image.decode();

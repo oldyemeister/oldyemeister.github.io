@@ -45,6 +45,10 @@ function standing(game, object, size) {
   return rowTouches(game.mask, object.x + 1, object.x + size - 2, object.y + size);
 }
 
+export function playerGrounded(game) {
+  return !game.player.jumping && standing(game, game.player, PLAYER_SIZE);
+}
+
 function touchingAbove(game, player) {
   return player.y <= 0 || rowTouches(game.mask, player.x + 2, player.x + PLAYER_SIZE - 3, player.y - 1);
 }
