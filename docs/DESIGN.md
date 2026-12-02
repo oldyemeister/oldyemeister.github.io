@@ -191,19 +191,18 @@ timings are deliberate adaptations rather than estimates of the game's timers.
 
 ## Adjusting transitions locally
 
-### Education → Skills boundary
+### Education → Experience boundary
 
-`education-skills-transition.js` and its Persona-only stylesheet adapt the
+`education-exit.js` and its Persona-only stylesheet adapt the
 outgoing-stage motion documented in the local
 `frontend_REA/analysis/persona-4-revival/{REPORT,RECONSTRUCTION-PLAN}.md` study.
-The owner selected this boundary instead of Projects → About; section order
-and menu behavior stay unchanged. No reference assets or dependencies are added.
+The effect runs at Education’s trailing edge as Experience enters.
 
 Education's existing sky/mask/title and credential content translate together
-while the opaque Skills field rises over them in ordinary document flow.
-The section boxes and anchors stay stationary in layout, preserving Education's
-entrance animation and its earlier seam with About. Progress runs from Skills'
-top reaching the viewport bottom to reaching the viewport top, and reverses
+while the opaque Experience field rises over them in ordinary document flow.
+The section boxes and anchors stay stationary in layout, preserving Education’s
+entrance animation. Progress starts when the top of Experience reaches the viewport
+bottom and ends when it reaches the viewport top. It reverses
 exactly with scroll position. The amplitude starts at
 `max(viewportHeight * .25, educationHeight * .20) * (.30 mobile / .80 desktop)`.
 It is capped at a quarter viewport, the space below the credential minus 32px,
@@ -215,8 +214,7 @@ section's current position supplies the scroll progress without saved page
 coordinates or smoothing. Only the two outgoing layers receive translation,
 with `will-change` limited to the active interval. Reduced motion, including
 live preference changes, shows the original static composition. Without JS the
-original layout is the fallback. Desktop/mobile evidence is local and ignored
-under `screenshots/education-skills/`; no screenshots are published.
+original layout is the fallback.
 
 ### Rainbow cursor afterimages
 

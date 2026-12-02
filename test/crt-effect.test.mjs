@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { CRT_SETTINGS, CRT_SOURCE_URL } from '../assets/js/crt-settings.js';
 import { configureScreen, initCrt } from '../assets/js/crt-effect.js';
 
-const stylesheet = readFileSync(new URL('../assets/themes/persona/project-tv-effect.css', import.meta.url), 'utf8');
+const stylesheet = readFileSync(new URL('../assets/themes/golden/project-tv-effect.css', import.meta.url), 'utf8');
 function element(preview = false) {
   const item = {
     dataset: {}, properties: {}, classes: new Set(), children: [],
@@ -188,7 +188,7 @@ test('tint saturation affects only CRT decoration and supports neutral/original 
 
 test('hero filters stay inside the sky clip; runtime is homepage-only', () => {
   const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  const renderer = readFileSync(new URL('../templates/persona/render.mjs', import.meta.url), 'utf8');
+  const renderer = readFileSync(new URL('../templates/golden/render.mjs', import.meta.url), 'utf8');
   assert.match(home, /<g clip-path="url\(#hero-sky-clip\)">[\s\S]*?<foreignObject class="hero-crt-window"[\s\S]*?class="hero-crt-screen"/);
   assert.match(renderer, /home \? '<script type="module" src="\/assets\/js\/crt-effect\.js"/);
   assert.doesNotMatch(home, /hero-crt-pattern|hero-crt-sweep-shade/);

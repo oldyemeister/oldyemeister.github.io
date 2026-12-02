@@ -67,6 +67,13 @@ does not change any rights associated with the supplied game font or mod.
 
 The conversion is reproducible with `tools/convert-persona-font.py`.
 
+## Handwritten CD label
+
+The Laser Game preview uses Permanent Marker Regular by Font Diner, Inc. for the
+handwritten disc label. The unmodified TrueType font is bundled in
+`assets/themes/persona/fonts/PermanentMarker-Regular.ttf` with its Apache 2.0
+license in `assets/licenses/permanent-marker.txt`. [Google Fonts source](https://github.com/google/fonts/tree/main/apache/permanentmarker)
+
 ## Persona 4 Revival About masks
 
 At the owner's request, About directly uses these extracted SVG silhouettes from

@@ -21,8 +21,8 @@ const name = escape(content.site.name);
 const initials = escape(content.site.initials);
 const role = escape(content.hero.role);
 const host = escape(new URL(config.url).host);
-const font = pathToFileURL(resolve(root, 'assets/themes/persona/fonts/slim-latin.woff')).href;
-// Palette values from assets/themes/persona/tokens.css and hero-poster.css.
+const font = pathToFileURL(resolve(root, 'assets/themes/golden/fonts/slim-latin.woff')).href;
+// Palette values from assets/themes/golden/tokens.css and hero-poster.css.
 const color = { yellow: '#FFF000', olive: '#4B4A30', white: '#FFFDF3', black: '#080808', blue: '#0C75A1',
   sky: '#04C4EB', orange: '#FFAA00', lime: '#DFFF00', violet: '#5A25F5', silver: '#BFC3C4', ice: '#F4FFFF' };
 

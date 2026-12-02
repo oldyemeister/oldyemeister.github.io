@@ -22,28 +22,27 @@ function setup(reduced = false) {
   const options = Array.from({ length: 5 }, () => {
     const option = element(); option.querySelector = () => (option.sphere ||= element()); return option;
   });
-  const fillers = Array.from({ length: 2 }, () => {
-    const filler = element(); filler.querySelector = () => (filler.sphere ||= element()); return filler;
-  });
-  const list = element(); list.querySelectorAll = s => s.includes('filler') ? fillers : options;
+  const filler = element();
+  filler.querySelector = () => (filler.sphere ||= element());
+  const list = element();
+  list.querySelectorAll = () => options;
+  list.querySelector = () => filler;
   const up = element(), down = element(), menu = element();
   menu.querySelector = s => s === '[role="listbox"]' ? list : s === '[data-experience-up]' ? up : down;
   runInNewContext(source, { document: { querySelector: () => menu }, window: { innerHeight: 400, addEventListener() {} },
     matchMedia: () => ({ matches: reduced, addEventListener() {} }) });
   const key = key => list.events.keydown({ key, preventDefault() {} });
-  // Visible rows in order: 'start' / 'end' are the "to be continued" fillers.
-  const visible = () => [fillers[0], ...options, fillers[1]]
-    .map((row, i) => row.hidden ? null : row === fillers[0] ? 'start' : row === fillers[1] ? 'end' : i - 1)
+  const visible = () => [filler, ...options]
+    .map((row, i) => row.hidden ? null : row === filler ? 'start' : i - 1)
     .filter(i => i !== null);
   const selected = () => options.filter(o => o.attrs['aria-selected'] === 'true');
-  return { options, fillers, list, menu, up, down, key, visible, selected, animations };
+  return { options, filler, list, menu, up, down, key, visible, selected, animations };
 }
 test('Experience starts with the current role in the middle, under the top filler', () => {
   const s = setup();
   assert.deepEqual(s.visible(), ['start', 0, 1]);
   assert.equal(s.options[0].dataset.position, 'middle');
-  assert.equal(s.fillers[0].sphere.textContent, '0');
-  assert.equal(s.fillers[1].sphere.textContent, '6');
+  assert.equal(s.filler.sphere.textContent, '0');
   assert.equal(s.options[0].sphere.textContent, '1');
   assert.equal(s.selected().length, 1);
   assert.equal(s.up.disabled, true);
@@ -91,10 +90,9 @@ test('Experience supports click, touch controls, Home/End and bounded selection'
   assert.deepEqual(s.visible(), [2, 3, 4]);
   assert.ok(s.animations.some(animation => animation.frames[1]?.transform === 'translateX(-3px) rotate(-6deg)'));
   s.key('End'); s.key('ArrowDown');
-  assert.deepEqual(s.visible(), [3, 4, 'end']);
-  assert.equal(s.options[4].dataset.position, 'middle');
-  assert.equal(s.options[3].dataset.position, 'first');
-  assert.equal(s.fillers[1].dataset.position, 'last');
+  assert.deepEqual(s.visible(), [2, 3, 4]);
+  assert.equal(s.options[4].dataset.position, 'last');
+  assert.equal(s.options[3].dataset.position, 'middle');
   assert.equal(s.down.disabled, true);
   assert.equal(s.list.attrs['aria-activedescendant'], 'experience-option-5');
   s.key('Home'); s.key('ArrowUp');

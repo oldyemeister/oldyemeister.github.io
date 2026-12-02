@@ -1,0 +1,199 @@
+body.golden-design:is(.page-effect1,.page-effect2,.page-effect3) #projects {
+  --ink: #141416;
+  --lamp: var(--palette-yellow);
+  --edge: #494953;
+  --hardware-font: ui-monospace, Menlo, monospace;
+  min-height: 100svh;
+  padding-block: clamp(2rem, 3.5vw, 3.5rem) 6rem;
+
+  .content-shell { width: min(74rem, 89%); }
+  h1 {
+    margin: 0 0 clamp(1.5rem, 2.5vw, 2.2rem);
+    font: 700 clamp(2.55rem, 5vw, 5.3rem)/.95 'Golden Slim Wide', sans-serif;
+    letter-spacing: -.045em; text-transform: uppercase; color: #111;
+    -webkit-text-stroke: 3px white; paint-order: stroke fill;
+  }
+  .arcade-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 2.7vw, 2.4rem); }
+  .arcade-card {
+    display: grid; grid-template-rows: auto auto 1fr; min-width: 0;
+    color: white; background: #25252b; border: 4px solid var(--ink);
+    box-shadow: inset 2px 0 #616169, inset -2px 0 #08090a, 5px 5px white, 8px 8px var(--ink);
+  }
+  [hidden] { display: none; }
+  .arcade-marquee { display: flex; min-width: 0; align-items: center; gap: .9rem; padding: .8rem 1rem; }
+  .arcade-file {
+    display: inline-block; flex: none; padding: .33em .6em; transform: skew(-10deg);
+    color: white; background: var(--ink); border: 1px solid currentColor;
+    font: 800 .77rem/1.1 var(--hardware-font); letter-spacing: .07em;
+  }
+  .arcade-marquee h2 {
+    width: auto; min-width: 0; margin: 0; translate: none;
+    font: 700 clamp(1.2rem, 2vw, 2rem)/1.04 'Golden Slim Wide', sans-serif;
+    letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere;
+    color: inherit; -webkit-text-fill-color: currentColor; -webkit-text-stroke: 0; text-shadow: none;
+  }
+  .arcade-marquee h2 .kinetic-label { width: auto; padding: 0; transform: none; }
+  .arcade-media {
+    position: relative; min-width: 0; aspect-ratio: 16 / 10;
+    background: #090a0d; border-radius: 7px;
+    box-shadow: inset 2px 3px 5px black, inset -1px -2px 1px #4b4a50;
+  }
+  .arcade-media > a:first-child {
+    position: absolute; inset: .55rem; overflow: hidden; border-radius: 3% / 5%;
+    background: #10141a;
+  }
+  .arcade-media > a:first-child::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    background: repeating-linear-gradient(0deg, transparent 0 2px, #12101924 2px 3px);
+    box-shadow: inset 0 0 12px 2px #07081080;
+  }
+  .arcade-media :is(img,video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .arcade-media video { image-rendering: pixelated; }
+  .arcade-media .arcade-logo {
+    object-fit: contain; padding: 14%;
+    background: linear-gradient(150deg, transparent 54%, #277c89 54% 55%, #102228 55% 59%, transparent 59%),
+      repeating-linear-gradient(0deg,#1d2b35 0 3px,#182630 3px 5px);
+  }
+  .project-playable-badge { position: absolute; inset: .2rem .2rem auto auto; translate: none; width: clamp(4.5rem, 6.5vw, 6rem); }
+  .arcade-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
+    padding: .75rem 1rem 1rem;
+  }
+  .arcade-actions a {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: .5rem 1.1rem; border-radius: 5px;
+    font: 800 .92rem/1 var(--hardware-font); text-transform: uppercase; text-decoration: none;
+  }
+  .arcade-play {
+    color: #1b1600; background: var(--lamp); border: 2px solid #211b07; border-top-color: #fff39a;
+    box-shadow: inset 0 2px #fff49e, 0 4px 0 #8a7300, 0 6px 0 #09090a;
+  }
+  .arcade-source {
+    color: #f2f1e9; background: #303038; border: 1px solid #777783;
+    box-shadow: inset 0 1px #96959b, 0 3px #0a0a0c;
+  }
+  .arcade-actions a:hover { filter: brightness(1.13); }
+  .arcade-actions a:active { transform: translateY(3px); box-shadow: inset 0 1px 3px #0007, 0 1px #08080a; }
+  :is(a,button):focus-visible { outline: 3px solid #28deed; outline-offset: -3px; }
+}
+
+/* Upright cabinets: a backlit sign, inset glass and a pitched control deck. */
+body.golden-design.page-effect1 #projects {
+  .arcade-card { align-content: start; grid-template-rows: auto auto auto; border-radius: 8px 8px 3px 3px; border-inline-width: 6px; }
+  .arcade-marquee {
+    align-self: stretch; min-height: 5.5rem; color: #201718;
+    border-block: 4px solid #1b171f;
+    background: linear-gradient(115deg,transparent 83%,#ff885a 83% 86%,#f23f56 86% 91%,#702151 91% 94%,transparent 94%),
+      linear-gradient(#d99835,#ffdf69 18%,#fff5b1 48%,#ffcd4e 85%,#c38329);
+    box-shadow: inset 0 2px #fff4bd, inset 0 -2px #ffec99;
+  }
+  .arcade-media { margin: .55rem .65rem; }
+  .arcade-actions {
+    position: relative; border-top: 3px solid #111; border-bottom: 5px solid #101013;
+    background: linear-gradient(166deg,transparent 0 76%,#614052 76% 78%,transparent 78%),
+      linear-gradient(#45454b,#28282e 72%,#202027);
+    box-shadow: inset 0 2px #73717a;
+  }
+  .arcade-actions::after {
+    content: ''; margin-left: auto; width: 3.5rem; height: 1.1rem;
+    background: repeating-linear-gradient(105deg,#131318 0 4px,#5d5961 4px 5px,transparent 5px 9px);
+  }
+}
+
+/* The screen and label are inset into the same ribbed cartridge shell. */
+body.golden-design.page-effect2 #projects {
+  .content-shell { max-width: 63rem; }
+  .arcade-grid { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .arcade-card {
+    display: grid; grid-template-columns: minmax(0,42fr) minmax(0,58fr);
+    grid-template-rows: 1fr auto; grid-template-areas: 'screen label' 'screen keys';
+    padding: .8rem 2.3rem .8rem .8rem; column-gap: 1.25rem;
+    border-radius: 8px 15px 5px 5px;
+    background: repeating-linear-gradient(0deg,#45454e 0 3px,#15161b 3px 6px,#73737a 6px 7px) right .55rem center / 1rem 82% no-repeat,
+      linear-gradient(135deg,#45464e,#28292e 58%,#34343c);
+    box-shadow: inset 2px 2px #929098,inset -3px -4px #141419,4px 5px #141416;
+  }
+  .arcade-media { grid-area: screen; align-self: center; }
+  .arcade-marquee {
+    grid-area: label; flex-direction: column; align-items: start; justify-content: center;
+    padding: clamp(.8rem,2vw,1.8rem); gap: .75rem; color: #1b171d;
+    border: 3px solid #141519; border-radius: 4px 4px 0 0;
+    background: linear-gradient(135deg,transparent 78%,#eda12e 78% 82%,#e64450 82% 86%,#2d2536 86% 90%,transparent 90%),
+      linear-gradient(125deg,#fff1c7,#dfbe85);
+  }
+  .arcade-actions { grid-area: keys; padding: .6rem .9rem .85rem; background: #202126; border: 3px solid #141519; border-top: 0; }
+}
+
+/* Red enamel shell, monitor hood, and a bank of lit selector switches. */
+body.golden-design.page-effect3 #projects {
+  .arcade-board:has(.arcade-roster:not([hidden])) {
+    display: grid; grid-template-columns: minmax(0,65fr) minmax(0,35fr);
+    align-items: stretch; gap: .7rem; padding: .85rem;
+    background: linear-gradient(125deg,#d23e40,#982330 45%,#721d28);
+    border: 4px solid #20151b; border-radius: 8px;
+    box-shadow: inset 0 3px #f58e7e,inset 0 -5px #581825,5px 5px white,8px 8px var(--ink);
+  }
+  .arcade-board:has(.arcade-roster:not([hidden])) .arcade-grid { display: block; }
+  .arcade-card { box-shadow: none; border-radius: 4px; background: #191920; }
+  .arcade-marquee {
+    color: #fff3cc; padding: .8rem 1rem;
+    border-bottom: 3px solid #eab658;
+    background: repeating-linear-gradient(115deg,transparent 0 8px,#ffb156 8px 12px) right center / 9% 100% no-repeat,
+      linear-gradient(95deg,#561a2c,#ae283b 75%,#70233b);
+    padding-right: 10%;
+  }
+  .arcade-media { margin: .35rem .4rem 0; }
+  .arcade-actions { background: linear-gradient(#2e2c33,#1e1c22); }
+  .arcade-roster { display: grid; grid-template-rows: repeat(6,minmax(0,1fr)); gap: .35rem; padding: .35rem; background: #151419; }
+  .arcade-roster[hidden] { display: none; }
+  .arcade-slot {
+    display: flex; min-width: 0; color: #fff4dc; background: linear-gradient(#3b3542,#25222d);
+    border: 1px solid #514951; border-left: 4px solid #857685; box-shadow: inset 0 1px #6e626c;
+  }
+  .arcade-slot:has([aria-pressed="true"]) {
+    color: #251b11; border-color: #ffda70; background: linear-gradient(#fff5b4,#ffda42 55%,#eab727);
+    box-shadow: inset 0 2px #fff9cd,0 0 6px #ffd84c49;
+  }
+  .arcade-slot button, .arcade-slot a {
+    margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent;
+    color: inherit; -webkit-text-fill-color: currentColor; text-decoration: none;
+  }
+  .arcade-slot button {
+    position: relative; flex: 1; min-width: 0; display: grid; gap: .35rem; align-content: center;
+    padding: .55rem .25rem .55rem 1.65rem; text-align: left; cursor: pointer;
+  }
+  .arcade-slot button[aria-pressed="true"]::before {
+    content: ''; position: absolute; top: calc(50% - 5px); left: .45rem; width: 9px; height: 10px;
+    background: currentColor; clip-path: polygon(0 0,33% 0,33% 20%,66% 20%,66% 40%,100% 40%,100% 60%,66% 60%,66% 80%,33% 80%,33% 100%,0 100%);
+  }
+  .arcade-slot small { font: 800 .72rem/1 var(--hardware-font); letter-spacing: .12em; }
+  .arcade-slot strong { font: 700 clamp(1rem,1.4vw,1.35rem)/1.08 'Golden Slim Wide', sans-serif; }
+  .arcade-slot a { display: grid; place-items: center; min-width: 44px; font-size: 1.2rem; }
+}
+
+@media (max-width:767px) {
+  body.golden-design:is(.page-effect1,.page-effect2,.page-effect3) {
+    .site-identity > span:last-child { display: inline; }
+    #projects .content-shell { width: calc(100% - 2.3rem); }
+    #projects .arcade-grid { grid-template-columns: minmax(0,1fr); }
+    #projects .arcade-marquee { gap: .6rem; padding: .75rem; }
+    #projects .arcade-file { font-size: .68rem; }
+  }
+  body.golden-design.page-effect1 #projects .arcade-marquee { min-height: 3.8rem; }
+  body.golden-design.page-effect2 #projects {
+    .arcade-card { grid-template-columns: minmax(0,1fr); grid-template-areas: 'label' 'screen' 'keys'; grid-template-rows: auto auto auto; padding: .5rem 1.5rem .5rem .45rem; background-size: .6rem 84%,auto; }
+    .arcade-marquee { flex-direction: row; align-items: center; justify-content: start; }
+  }
+  body.golden-design.page-effect3 #projects {
+    .arcade-board:has(.arcade-roster:not([hidden])) { grid-template-columns: minmax(0,1fr); padding: .45rem; gap: .4rem; }
+    /* Reserve three title lines so switching stages cannot move a roster slot under the pointer. */
+    .arcade-marquee { min-height: 5.5rem; }
+    .arcade-roster { grid-template-rows: auto; }
+    .arcade-slot button { padding-block: .5rem; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.golden-design:is(.page-effect1,.page-effect2,.page-effect3) #projects :is(.project-play-sticker,.kinetic-letter) {
+    animation: none; transition: none; transform: none;
+  }
+}

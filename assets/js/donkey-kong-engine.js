@@ -11,6 +11,8 @@ export const RESPAWN_GRACE_TICKS = 24;
 export const BARREL_HITBOX_INSET = 3;
 export const BARREL_ROTATION_STEP = Math.PI / 2;
 export const BARREL_PIXELS_PER_ROTATION_STEP = 4;
+// Shared by the canvas renderer and the decorative SVG walk cycle.
+export const FRAME_INTERVAL_MS = 250;
 
 export function createMask(values = new Uint8Array(WIDTH * HEIGHT)) {
   return { values, solid(x, y) {

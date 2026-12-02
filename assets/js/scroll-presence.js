@@ -1,14 +1,14 @@
-import { pinSkyToViewport } from './fixed-sky.js';
-import { skyTextureGeometry } from './sky-texture.js';
-import { stripeFanGeometry } from './about-stripe-fan.js';
-import { shockwaveArrivalDelay } from './about-stripe-kick.js';
+import { pinSkyToViewport, skyTextureGeometry } from './sky.js';
+import {
+  aboutScrollProgress, aboutOuterRing, aboutRibbonProgress, aboutStripesProgress,
+  educationDecorProgress, stripeFanGeometry, shockwaveArrivalDelay
+} from './about-scroll.js';
 import { SCROLL_ANIMATION as settings } from './scroll-animation-config.js';
 import './education-ribbon.js';
 import { firstStripePaint } from './about-stripe-tails.js';
-import { aboutScrollProgress, aboutOuterRing, aboutRibbonProgress, aboutStripesProgress, educationDecorProgress } from './about-scroll-progress.js';
 // Scroll-linked presence: reversible, with no timers or hidden-content gate.
 (() => {
-  if (!document.body.matches('.persona-design.page-home')) return;
+  if (!document.body.matches('.golden-design.page-home')) return;
   // Prevent elastic upward scrolling from exposing the decorative header
   // extension above the first visible frame. Normal page scrolling is unchanged.
   document.documentElement.classList.add('home-overscroll-contained');
@@ -106,13 +106,15 @@ import { aboutScrollProgress, aboutOuterRing, aboutRibbonProgress, aboutStripesP
         }
       }
       // Education's ribbon and About's stripe tails/heads continue the same grid.
-      for (const surface of document.querySelectorAll('#education > :is(.education-sky-window, .about-stripe-tails), #home .about-stripe-heads')) {
-        const period = texture.period * textureScale;
-        const phase = textureTop + texture.offset * textureScale - surface.getBoundingClientRect().top - window.scrollY;
+      const surfaces = [...document.querySelectorAll('#education > :is(.education-sky-window, .about-stripe-tails), #home .about-stripe-heads')];
+      const surfaceTops = surfaces.map(surface => surface.getBoundingClientRect().top);
+      const period = texture.period * textureScale;
+      const phaseOrigin = textureTop + texture.offset * textureScale - window.scrollY;
+      surfaces.forEach((surface, index) => {
         surface.style.setProperty('--hero-texture-period', `${period}px`);
-        surface.style.setProperty('--hero-texture-offset', `${phase % period}px`);
+        surface.style.setProperty('--hero-texture-offset', `${(phaseOrigin - surfaceTops[index]) % period}px`);
         texture.rows.forEach((row, i) => surface.style.setProperty(`--hero-texture-row-${i + 1}`, `${row * textureScale}px`));
-      }
+      });
       // Convert the shared hero center into About SVG coordinates without changing ring radii.
       const centerY = artBox.top - aboutBox.top + (270 + offset) * artScale - lift;
       const blueBottom = centerY + 445 * artScale * settings.heroBackdrop.scale;
@@ -177,26 +179,39 @@ import { aboutScrollProgress, aboutOuterRing, aboutRibbonProgress, aboutStripesP
   }
   // At DOMContentLoaded the circle continuation has been aligned. The mask
   // edge is asynchronous because tracing it needs decoded image pixels.
-  window.personaPosterSeam = firstStripePaint;
+  window.goldenPosterSeam = firstStripePaint;
   const pictureRow = about?.querySelector('.about-picture-placeholders');
   const pictureFrames = [...(about?.querySelectorAll('.about-picture-frame') || [])];
   const rings = about?.querySelector('.about-growing-rings');
   const outerRing = about?.querySelector('.about-outer-ring');
   const shockwave = about?.querySelector('.about-shockwave');
   const stripeRects = [...(about?.querySelectorAll('.about-status-stripe-bands rect') || [])];
+  const stripesBand = about?.querySelector('.about-status-stripes');
+  const cornerRibbons = about?.querySelector('.about-corner-ribbons');
+  const goldArt = about?.querySelector('.about-legacy-art');
   about?.style.setProperty('--about-stripes-stagger', settings.stripes.stagger);
   // The gold rings' center in About coordinates; the shockwave starts here.
   let stripeGeometry = [];
   const education = document.querySelector('#education');
+  const eduRibbons = education?.querySelector('.education-horizontal-ribbons');
+  const isPainted = el => Boolean(el) && getComputedStyle(el).visibility !== 'hidden' && getComputedStyle(el).display !== 'none';
+  let legacyRingsVisible = false;
+  let stripesVisible = false;
+  let ribbonsVisible = false;
+  let eduRibbonsVisible = false;
   const aboutHeightFloor = () => window.innerWidth < 900
     ? { px: 520, vh: 0 }
     : { px: settings.about.minHeightPx * desktopStageScale(), vh: 0 };
   const alignGoldCircles = () => {
+    eduRibbonsVisible = isPainted(eduRibbons);
     if (!about) return;
+    legacyRingsVisible = isPainted(goldArt);
+    stripesVisible = isPainted(stripesBand);
+    ribbonsVisible = isPainted(cornerRibbons);
     const box = about.getBoundingClientRect();
     // Read the band once before this geometry pass writes any layout.
-    const stripeBox = about.querySelector('.about-status-stripes')?.getBoundingClientRect();
-    const goldArt = about.querySelector('.about-legacy-art');
+    const stripeBox = (stripesVisible || legacyRingsVisible) ? stripesBand?.getBoundingClientRect() : null;
+    const aboutStyle = (stripeBox || legacyRingsVisible) ? getComputedStyle(about) : null;
     const stageScale = desktopStageScale();
     const scale = (window.innerWidth >= 900 ? stageScale : Math.max(.45, Math.min(box.width / 1440, 1.1))) * settings.about.goldArtworkScale;
     const x = box.width * settings.about.circleCenterXPercent / 100 + settings.about.circleCenterOffsetXPx * stageScale;
@@ -211,16 +226,14 @@ import { aboutScrollProgress, aboutOuterRing, aboutRibbonProgress, aboutStripesP
     const heightRule = `max(${floor.px}px, ${floor.vh}svh, ${clearHeight}px)`;
     about.style.setProperty('--about-section-min-height', heightRule);
     const y = box.height * fraction + settings.about.circleCenterOffsetYPx * stageScale;
-    if (stripeBox) {
+    if (stripeBox && aboutStyle) {
       const widths = stripeRects.map(rect => Number(rect.dataset.stripeWidth));
-      const svg = about.querySelector('.about-status-stripes');
       const unitScale = stripeBox.width / 288;
       const height = stripeBox.height / unitScale;
-      const style = getComputedStyle(about);
-      const step = parseFloat(style.getPropertyValue('--hero-corner-angle-step'));
-      const overlap = parseFloat(style.getPropertyValue('--hero-corner-overlap'));
-      svg.setAttribute('viewBox', `0 0 288 ${height}`);
-      svg.querySelector('.about-status-stripe-shade')?.setAttribute('height', height);
+      const step = parseFloat(aboutStyle.getPropertyValue('--hero-corner-angle-step'));
+      const overlap = parseFloat(aboutStyle.getPropertyValue('--hero-corner-overlap'));
+      stripesBand.setAttribute('viewBox', `0 0 288 ${height}`);
+      stripesBand.querySelector('.about-status-stripe-shade')?.setAttribute('height', height);
       stripeGeometry = stripeFanGeometry(widths, height, step, settings.stripes.kickPx / unitScale, overlap).map((geometry, index) => {
         const rect = stripeRects[index];
         rect.setAttribute('x', geometry.x);
@@ -237,20 +250,24 @@ import { aboutScrollProgress, aboutOuterRing, aboutRibbonProgress, aboutStripesP
         geometry.delay = shockwaveArrivalDelay(geometry.distance, waveRadius, settings.shockwave.durationMs);
       });
     }
-    goldArt.style.width = `${1440 * scale}px`;
-    goldArt.style.left = `${x - 950 * scale}px`;
-    goldArt.style.top = `${y + 180 * scale}px`;
-    // Fit both portrait rectangles within the inner opening of the final arch.
-    const radius = 700 * scale;
-    const width = Math.min(560 * stageScale, box.width - 48 * stageScale, radius * 1.2);
-    const gap = Math.min(32 * stageScale, Math.max(16 * stageScale, box.width * .03));
-    const height = (width - gap) / 2 * 4 / 3;
-    const left = Math.max(24 * stageScale, Math.min(x - width / 2, box.width - width - 24 * stageScale));
-    const reach = Math.max(Math.abs(left - x), Math.abs(left + width - x)) + 12 * stageScale;
-    const top = y - Math.sqrt(Math.max(0, radius * radius - reach * reach)) + 24 * stageScale;
-    about.style.setProperty('--arch-photos-width', `${width}px`);
-    about.style.setProperty('--arch-photos-left', `${left}px`);
-    about.style.setProperty('--arch-photos-top', `${Math.min(top, box.height - height - 32 * stageScale)}px`);
+    if (legacyRingsVisible && goldArt) {
+      goldArt.style.width = `${1440 * scale}px`;
+      goldArt.style.left = `${x - 950 * scale}px`;
+      goldArt.style.top = `${y + 180 * scale}px`;
+    }
+    if (pictureRow) {
+      // Fit both portrait rectangles within the inner opening of the final arch.
+      const radius = 700 * scale;
+      const width = Math.min(560 * stageScale, box.width - 48 * stageScale, radius * 1.2);
+      const gap = Math.min(32 * stageScale, Math.max(16 * stageScale, box.width * .03));
+      const height = (width - gap) / 2 * 4 / 3;
+      const left = Math.max(24 * stageScale, Math.min(x - width / 2, box.width - width - 24 * stageScale));
+      const reach = Math.max(Math.abs(left - x), Math.abs(left + width - x)) + 12 * stageScale;
+      const top = y - Math.sqrt(Math.max(0, radius * radius - reach * reach)) + 24 * stageScale;
+      about.style.setProperty('--arch-photos-width', `${width}px`);
+      about.style.setProperty('--arch-photos-left', `${left}px`);
+      about.style.setProperty('--arch-photos-top', `${Math.min(top, box.height - height - 32 * stageScale)}px`);
+    }
   };
   const initialAboutFloor = aboutHeightFloor();
   about?.style.setProperty('--about-section-min-height', `max(${initialAboutFloor.px}px, ${initialAboutFloor.vh}svh)`);
@@ -325,26 +342,29 @@ import { aboutScrollProgress, aboutOuterRing, aboutRibbonProgress, aboutStripesP
       const eased = progress * progress * (3 - 2 * progress);
       return { element, opacity: settings.content.minimumOpacity + (1 - settings.content.minimumOpacity) * eased, scale: settings.content.minimumScale + (1 - settings.content.minimumScale) * eased };
     });
-    if (reveal && rings) {
-      const outer = aboutOuterRing(reveal.progress);
-      if (outerRing) {
-        write(outerRing, 'r', String(outer.radius));
-        write(outerRing, 'stroke-width', String(outer.width));
-      }
-      if (reveal.progress < Math.max(0, settings.shockwave.triggerAt - settings.shockwave.rearmGap)) shockArmed = true;
-      if (shockArmed && reveal.progress >= settings.shockwave.triggerAt) {
-        shockArmed = false;
-        // Pulse at full expansion, but never after jumping past About entirely.
-        if (aboutBox.bottom > 0 && shockwave?.animate) {
-          shockAnimation?.cancel();
-          shockAnimation = shockwave.animate([
-            { transform: 'scale(0)', opacity: 0, offset: 0 },
-            { transform: 'scale(.24)', opacity: settings.shockwave.peakOpacity, offset: .2 },
-            { transform: 'scale(.65)', opacity: settings.shockwave.peakOpacity * (4 / 7), offset: .55 },
-            { transform: 'scale(1)', opacity: 0, offset: 1 }
-          ], { duration: settings.shockwave.durationMs, easing: 'cubic-bezier(.22,.7,.36,1)' });
-          if (stripeRects[0]?.animate) kickStripes();
+    if (reveal) {
+      if (legacyRingsVisible && rings) {
+        const outer = aboutOuterRing(reveal.progress);
+        if (outerRing) {
+          write(outerRing, 'r', String(outer.radius));
+          write(outerRing, 'stroke-width', String(outer.width));
         }
+        if (reveal.progress < Math.max(0, settings.shockwave.triggerAt - settings.shockwave.rearmGap)) shockArmed = true;
+        if (shockArmed && reveal.progress >= settings.shockwave.triggerAt) {
+          shockArmed = false;
+          // Pulse at full expansion, but never after jumping past About entirely.
+          if (aboutBox.bottom > 0 && shockwave?.animate) {
+            shockAnimation?.cancel();
+            shockAnimation = shockwave.animate([
+              { transform: 'scale(0)', opacity: 0, offset: 0 },
+              { transform: 'scale(.24)', opacity: settings.shockwave.peakOpacity, offset: .2 },
+              { transform: 'scale(.65)', opacity: settings.shockwave.peakOpacity * (4 / 7), offset: .55 },
+              { transform: 'scale(1)', opacity: 0, offset: 1 }
+            ], { duration: settings.shockwave.durationMs, easing: 'cubic-bezier(.22,.7,.36,1)' });
+            if (stripesVisible && stripeRects[0]?.animate) kickStripes();
+          }
+        }
+        write(rings, 'transform', `translate(950 -180) scale(${reveal.progress}) translate(-950 180)`);
       }
       pictureFrames.forEach((picture, index) => {
         const distance = viewport * (settings.pictures.enterAtVh - settings.pictures.delayVh - index * settings.pictures.staggerVh) / 100 - pictureTop;
@@ -353,13 +373,12 @@ import { aboutScrollProgress, aboutOuterRing, aboutRibbonProgress, aboutStripesP
       });
       write(about, 'data-about-scroll', '');
       write(about, '--about-copy-progress', reveal.text.toFixed(4));
-      write(about, '--about-stripes-progress', aboutStripesProgress(reveal.progress).toFixed(4));
-      write(about, '--about-ribbon-progress', aboutRibbonProgress(aboutBox.bottom, viewport, aboutBox.height).toFixed(4));
-      write(rings, 'transform', `translate(950 -180) scale(${reveal.progress}) translate(-950 180)`);
+      if (stripesVisible) write(about, '--about-stripes-progress', aboutStripesProgress(reveal.progress).toFixed(4));
+      if (ribbonsVisible) write(about, '--about-ribbon-progress', aboutRibbonProgress(aboutBox.bottom, viewport, aboutBox.height).toFixed(4));
     }
     if (decor) {
       write(education, 'data-decor-scroll', '');
-      write(education, '--education-bars-progress', decor.bars.toFixed(4));
+      if (eduRibbonsVisible) write(education, '--education-bars-progress', decor.bars.toFixed(4));
       write(education, '--education-entry-progress', (1 - (1 - educationProgress) ** 3).toFixed(4));
     }
     document.documentElement.classList.remove('about-scroll-pending');

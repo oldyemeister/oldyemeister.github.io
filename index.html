@@ -152,28 +152,6 @@ page_class: home
   </div>
 </section>
 
-<section class="page-section skills-section" id="skills" aria-labelledby="skills-heading">
-  <div class="content-shell">
-    <header class="section-header">
-      <div><p class="section-index">{{ site_content.ui.section_index.skills }}</p><h2 id="skills-heading">{{ site_content.skills_section.heading }}</h2></div>
-      <p>{{ site_content.skills_section.introduction }}</p>
-    </header>
-    <div class="skills-categories">
-      {% for category in site_content.skills_section.categories %}
-      <div class="skills-category" data-skill-icon="{{ category.icon }}">
-        <div class="skills-category-header">
-          <span class="skills-category-icon" aria-hidden="true"></span>
-          <h3>{{ category.name }}</h3>
-        </div>
-        <ul class="skill-chips" aria-label="{{ category.name }}">
-          {% for skill in category.skills %}<li>{{ skill }}</li>{% endfor %}
-        </ul>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
 <section class="page-section experience-section" id="experience">
   <div class="content-shell">
     <header class="section-header">
@@ -206,10 +184,6 @@ page_class: home
         </div>
       </div>
       {% endfor %}
-      <div class="experience-save-option experience-save-filler" data-experience-filler aria-hidden="true">
-        <span class="experience-save-sphere"><span class="experience-save-number"></span></span>
-        <div class="experience-save-copy"><p class="experience-save-continued">{{ site_content.experience_section.continued_label }}</p></div>
-      </div>
     </div>
   </div>
   <script src="{{ '/assets/js/experience-save-menu.js' | relative_url }}" defer></script>
@@ -273,6 +247,28 @@ page_class: home
     </div>
   </div>
   <script src="{{ '/assets/js/project-previews.js' | relative_url }}" defer></script>
+</section>
+
+<section class="page-section skills-section" id="skills" aria-labelledby="skills-heading">
+  <div class="content-shell">
+    <header class="section-header">
+      <div><p class="section-index">{{ site_content.ui.section_index.skills }}</p><h2 id="skills-heading">{{ site_content.skills_section.heading }}</h2></div>
+      <p>{{ site_content.skills_section.introduction }}</p>
+    </header>
+    <div class="skills-categories">
+      {% for category in site_content.skills_section.categories %}
+      <div class="skills-category" data-skill-icon="{{ category.icon }}">
+        <div class="skills-category-header">
+          <span class="skills-category-icon" aria-hidden="true"></span>
+          <h3>{{ category.name }}</h3>
+        </div>
+        <ul class="skill-chips" aria-label="{{ category.name }}">
+          {% for skill in category.skills %}<li>{{ skill }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
 </section>
 
 <section class="page-section contact-section" id="contact">

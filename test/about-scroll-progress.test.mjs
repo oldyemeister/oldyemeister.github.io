@@ -1,6 +1,6 @@
 import test, { beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { aboutScrollProgress, aboutOuterRing, aboutRibbonProgress, aboutStripesProgress, educationDecorProgress } from '../assets/js/about-scroll-progress.js';
+import { aboutScrollProgress, aboutOuterRing, aboutRibbonProgress, aboutStripesProgress, educationDecorProgress } from '../assets/js/about-scroll.js';
 import { SCROLL_ANIMATION } from '../assets/js/scroll-animation-config.js';
 // Test the math against a stable fixture, independently of editable design tuning.
 const originalSettings = structuredClone(SCROLL_ANIMATION);

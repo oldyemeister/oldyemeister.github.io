@@ -8,7 +8,7 @@ export function initImuPause(host, loop) {
   const surface = host.querySelector('.imu-webgl-canvas, .imu-css-device');
   const controls = [...section.querySelectorAll('[data-imu-axis], [data-imu-mode], [data-imu-planet]')];
   const overlay = document.createElement('div');
-  overlay.className = 'game-pause-overlay persona-game-start';
+  overlay.className = 'game-pause-overlay golden-game-start';
   overlay.dataset.imuPauseOverlay = '';
   overlay.hidden = true;
   overlay.innerHTML = '<div class="game-start-prompt"><button class="game-start-button" type="button"><span aria-hidden="true">▶</span><span data-start-label></span></button></div>';

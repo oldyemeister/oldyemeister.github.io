@@ -1,4 +1,4 @@
-/* Persona 4-inspired pause menu.
+/* Golden 4-inspired pause menu.
    Ribbon geometry and opening/closing motion: ribbon-menu.js. */
 
 body .site-header,
@@ -131,7 +131,7 @@ body #site-navigation.ribbon-navigation a {
   box-shadow: none !important;
   color: var(--ribbon-charcoal) !important;
 
-  font-family: 'Persona Slim Wide', 'Persona Slim Local', Arial, sans-serif;
+  font-family: 'Golden Slim Wide', 'Golden Slim Local', Arial, sans-serif;
   font-size: clamp(32px, 3.8vw, 52px);
   font-weight: 300;
   line-height: 1.12;
@@ -266,7 +266,7 @@ body #site-navigation.ribbon-navigation .menu-input-hints {
   margin: 0;
   padding: 0;
   color: var(--ribbon-charcoal);
-  font: 700 12px/1.2 'Persona Hints Bold', Arial, sans-serif;
+  font: 700 12px/1.2 'Golden Hints Bold', Arial, sans-serif;
   -webkit-text-stroke: 3px var(--ribbon-white);
   paint-order: stroke fill;
   transform: none;

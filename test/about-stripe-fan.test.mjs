@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stripeFanGeometry } from '../assets/js/about-stripe-fan.js';
+import { stripeFanGeometry } from '../assets/js/about-scroll.js';
 for (const scale of [16 / 288, 230.4 / 288]) {
   test(`fan keeps physical angles, seam overlap and an 8px kick at scale ${scale}`, () => {
     const height = 1600 / scale;

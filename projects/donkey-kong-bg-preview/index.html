@@ -1,0 +1,224 @@
+---
+layout: default
+title: Donkey Kong Background Preview
+page_class: donkey-kong-preview
+content_key: donkey_kong
+---
+{% assign game = site.data.content.donkey_kong %}
+
+<style>
+  body.golden-design .dk-preview-banner {
+    background: var(--ref-band, #232323);
+    color: var(--palette-white, #FFFDF3);
+    padding: 2rem 0;
+    border-bottom: 3px solid var(--palette-gold, #DDB800);
+  }
+  body.golden-design .dk-preview-banner h1 {
+    color: var(--palette-yellow, #FFF000);
+    -webkit-text-fill-color: currentColor;
+    -webkit-text-stroke: 0;
+    font-family: 'Golden Slim Wide', 'Golden Slim Local', sans-serif;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    margin: 0 0 0.75rem;
+  }
+  body.golden-design .dk-preview-banner p {
+    color: var(--palette-white, #FFFDF3);
+    margin: 0 0 1.25rem;
+    max-width: 65ch;
+    line-height: 1.6;
+  }
+  body.golden-design .dk-preview-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+  body.golden-design .dk-preview-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.85rem;
+    background: #333;
+    color: var(--palette-white, #FFFDF3);
+    border: 1px solid var(--palette-gold, #DDB800);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  body.golden-design .dk-preview-nav a:hover {
+    background: var(--palette-gold, #DDB800);
+    color: var(--palette-black, #080808);
+  }
+  body.golden-design .dk-preview-swatch {
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    flex: none;
+  }
+  body.golden-design .dk-preview-tag {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--palette-black, #080808);
+    color: var(--palette-yellow, #FFF000);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Option 1: Warm Cream (#FFFDF3) */
+  body.golden-design .laser-notes.bg-opt-cream {
+    background: var(--palette-white, #FFFDF3);
+  }
+  body.golden-design .laser-notes.bg-opt-cream .section-body :is(th, td) {
+    border-color: var(--palette-olive, #4B4A30);
+  }
+  body.golden-design .laser-notes.bg-opt-cream .section-body th {
+    background: color-mix(in srgb, var(--palette-gold) 35%, var(--palette-white));
+  }
+
+  /* Option 2: Quieter Gold (#DDB800) */
+  body.golden-design .laser-notes.bg-opt-gold {
+    background: var(--palette-gold, #DDB800);
+  }
+  body.golden-design .laser-notes.bg-opt-gold .section-body :is(th, td) {
+    border-color: var(--palette-olive, #4B4A30);
+  }
+  body.golden-design .laser-notes.bg-opt-gold .section-body th {
+    background: color-mix(in srgb, var(--palette-olive) 18%, var(--palette-gold));
+  }
+
+  /* Option 3: Soft Buttercream */
+  body.golden-design .laser-notes.bg-opt-butter {
+    background: color-mix(in srgb, var(--palette-white, #FFFDF3) 85%, var(--palette-gold, #DDB800));
+  }
+  body.golden-design .laser-notes.bg-opt-butter .section-body :is(th, td) {
+    border-color: var(--palette-olive, #4B4A30);
+  }
+  body.golden-design .laser-notes.bg-opt-butter .section-body th {
+    background: color-mix(in srgb, var(--palette-gold) 45%, var(--palette-white));
+  }
+
+  /* Option 4: Dark P4G Dialogue Panel (#232323) */
+  body.golden-design .laser-notes.bg-opt-dark {
+    background: var(--ref-band, #232323);
+    color: var(--palette-white, #FFFDF3);
+  }
+  body.golden-design .laser-notes.bg-opt-dark .two-column-section {
+    border-top-color: var(--palette-gold, #DDB800);
+  }
+  body.golden-design .laser-notes.bg-opt-dark :is(h2, h2 .kinetic-letter, h3) {
+    color: var(--palette-yellow, #FFF000);
+    -webkit-text-fill-color: currentColor;
+    -webkit-text-stroke: 0;
+  }
+  body.golden-design .laser-notes.bg-opt-dark .section-body :is(p, li, strong, em, th, td, code) {
+    color: var(--palette-white, #FFFDF3);
+  }
+  body.golden-design .laser-notes.bg-opt-dark .section-body th {
+    background: #343434;
+    color: var(--palette-yellow, #FFF000);
+  }
+  body.golden-design .laser-notes.bg-opt-dark .section-body :is(th, td) {
+    border-color: #4a4a4a;
+  }
+  body.golden-design .laser-notes.bg-opt-dark .dk-preview-tag {
+    background: var(--palette-yellow, #FFF000);
+    color: var(--palette-black, #080808);
+  }
+
+  /* Option 5: Warm Olive Dialogue Panel (#5E4F30) */
+  body.golden-design .laser-notes.bg-opt-olive {
+    background: var(--ref-dialog-edge, #5E4F30);
+    color: var(--palette-white, #FFFDF3);
+  }
+  body.golden-design .laser-notes.bg-opt-olive .two-column-section {
+    border-top-color: var(--palette-gold, #DDB800);
+  }
+  body.golden-design .laser-notes.bg-opt-olive :is(h2, h2 .kinetic-letter, h3) {
+    color: var(--palette-yellow, #FFF000);
+    -webkit-text-fill-color: currentColor;
+    -webkit-text-stroke: 0;
+  }
+  body.golden-design .laser-notes.bg-opt-olive .section-body :is(p, li, strong, em, th, td, code) {
+    color: var(--palette-white, #FFFDF3);
+  }
+  body.golden-design .laser-notes.bg-opt-olive .section-body th {
+    background: #4b3f26;
+    color: var(--palette-yellow, #FFF000);
+  }
+  body.golden-design .laser-notes.bg-opt-olive .section-body :is(th, td) {
+    border-color: #826e45;
+  }
+  body.golden-design .laser-notes.bg-opt-olive .dk-preview-tag {
+    background: var(--palette-yellow, #FFF000);
+    color: var(--palette-black, #080808);
+  }
+</style>
+
+<section class="dk-preview-banner">
+  <div class="content-shell">
+    <h1>Donkey Kong Notes — Background Options</h1>
+    <p>Unlisted comparison page showing the new “Behind the game” notes on five Golden-palette backgrounds (plus the current bright yellow for reference). Pick whichever feels easiest to read.</p>
+    <nav class="dk-preview-nav" aria-label="Background options">
+      <a href="#opt-cream"><span class="dk-preview-swatch" style="background:#FFFDF3"></span>1. Warm Cream (#FFFDF3)</a>
+      <a href="#opt-gold"><span class="dk-preview-swatch" style="background:#DDB800"></span>2. Quieter Gold (#DDB800)</a>
+      <a href="#opt-butter"><span class="dk-preview-swatch" style="background:color-mix(in srgb, #FFFDF3 85%, #DDB800)"></span>3. Soft Buttercream</a>
+      <a href="#opt-dark"><span class="dk-preview-swatch" style="background:#232323"></span>4. Dark P4G Panel (#232323)</a>
+      <a href="#opt-olive"><span class="dk-preview-swatch" style="background:#5E4F30"></span>5. Warm Olive Panel (#5E4F30)</a>
+      <a href="#opt-current"><span class="dk-preview-swatch" style="background:#FFF000"></span>Current (#FFF000)</a>
+    </nav>
+  </div>
+</section>
+
+{% assign options = "opt-cream|bg-opt-cream|Option 1 — Warm Cream (#FFFDF3),opt-gold|bg-opt-gold|Option 2 — Quieter Gold (#DDB800),opt-butter|bg-opt-butter|Option 3 — Soft Buttercream (85% Cream + 15% Gold),opt-dark|bg-opt-dark|Option 4 — Dark P4G Dialogue Panel (#232323),opt-olive|bg-opt-olive|Option 5 — Warm Olive Dialogue Panel (#5E4F30),opt-current|bg-opt-current|Current — Bright Yellow (#FFF000)" | split: "," %}
+
+{% for item in options %}
+  {% assign parts = item | split: "|" %}
+  {% assign opt_id = parts[0] %}
+  {% assign opt_class = parts[1] %}
+  {% assign opt_label = parts[2] %}
+  <section id="{{ opt_id }}" class="page-section section-muted laser-notes {{ opt_class }}">
+    <div class="content-shell two-column-section">
+      <div>
+        <span class="dk-preview-tag">{{ opt_label }}</span>
+        <h2>{{ game.notes_heading }}</h2>
+      </div>
+      <div class="section-body">
+        <p>The FPGA uses the same pixel map for two jobs: the VGA circuit reads it to draw the 320 &times; 240 level, and the movement logic reads it to decide whether Mario has solid ground under his feet. {{ game.results }}</p>
+
+        <h3>From pixel art to the screen</h3>
+        <table class="dk-sprite-table">
+          <thead>
+            <tr>
+              <th>Mario&rsquo;s running pose</th>
+              <th>Donkey Kong on the top platform</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><img src="{{ '/assets/images/projects/donkey-kong/mario.png' | relative_url }}" alt="Mario's hand-drawn running sprite on a green background"></td>
+              <td><img src="{{ '/assets/images/projects/donkey-kong/kong.png' | relative_url }}" alt="Donkey Kong standing on a magenta platform"></td>
+            </tr>
+            <tr>
+              <td>Enlarged from the original 16 &times; 16 bitmap.</td>
+              <td>Cropped from the original level map.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Mario moves, so the FPGA stores his sprite separately from the background. The sprite memory holds three bits per pixel, one each for red, green, and blue, giving the artwork a palette of eight colors. As the circuit draws the 320 &times; 240 frame, it starts with the background color at each position. Inside Mario&rsquo;s 16 &times; 16 area, it looks up the corresponding sprite pixel. Green tells the circuit to keep the background color, so the platform shows through the gaps around his arms and shoes. Donkey Kong stays on the top platform, so his artwork is part of the map itself.</p>
+
+        <h3>What happens when Mario jumps?</h3>
+        <p>On the FPGA, a PS/2 keyboard sends a scan code when the player presses a key. The circuit remembers the active key and updates Mario&rsquo;s position on a slower movement tick: A and D move him left and right, and W starts a jump (this web version also maps &larr;/&rarr; and &uarr;). At takeoff, the circuit records his starting height and direction. Mario rises one pixel per tick until he has climbed about 30 pixels or hits a platform overhead, then begins to descend. If he takes off moving sideways, he keeps that direction in the air and can clear an approaching barrel.</p>
+        <p>Magenta pixels mark solid platforms. The circuit checks beneath Mario and near his lower corners. When he loses support, he falls. When he is standing and a lower corner meets a rising slope, the circuit nudges him up one pixel. The shape of the drawn platform determines how he walks along it.</p>
+
+        <h3>Barrels, collisions, and the goal</h3>
+        <p>Each of the two barrels has its own position registers. A barrel falls when it loses support. Once it lands, its height determines whether it rolls left or right, sending it back and forth as it works its way down the level. When the first barrel reaches a designated spot, the second starts from the top.</p>
+        <p>To detect a hit, the circuit checks whether any of Mario&rsquo;s four corners or his center falls inside a barrel&rsquo;s hitbox. A hit sends Mario back to the lower-left corner and resets both barrels. Reaching the goal near the top brings the victory graphic into view.</p>
+
+        <p><strong>Source files.</strong> In the course project, <code>drawmario.v</code> contains the keyboard, movement, collision, and drawing logic. The Mario image comes from <code>mariorunninggreen.bmp</code> (initialized via <code>mariorunninggreen.mif</code>), and the Donkey Kong level comes from <code>map320magenta.mif</code>.</p>
+        {% if game.source_note %}<p class="project-source-note">{{ game.source_note }}</p>{% endif %}
+      </div>
+    </div>
+  </section>
+{% endfor %}

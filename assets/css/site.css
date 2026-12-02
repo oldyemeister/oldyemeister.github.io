@@ -208,7 +208,7 @@ html.reveal-enabled .reveal-item.is-revealed {
 .section-muted { background: var(--surface-muted); }
 .two-column-section, .contact-layout { display: grid; grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.4fr); gap: clamp(48px, 9vw, 140px); }
 .section-body { max-width: 720px; }
-body:not(.persona-design) .education-honors { margin: 0 0 1em; padding: 0; list-style: none; }
+body:not(.golden-design) .education-honors { margin: 0 0 1em; padding: 0; list-style: none; }
 .prose { color: var(--text-muted); font-size: 1.08rem; line-height: var(--type-project-line-height); }
 .prose p:last-child { margin-bottom: 36px; }
 .section-body h3 { margin-top: 36px; font-size: 0.82rem; text-transform: uppercase; }
@@ -308,7 +308,7 @@ body:not(.persona-design) .education-honors { margin: 0 0 1em; padding: 0; list-
 .project-media-placeholder span { display: grid; width: 72px; height: 72px; place-items: center; border: 1px solid var(--line-strong); background: var(--surface); color: var(--accent-strong); font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 1.25rem; font-weight: 760; }
 .project-media-placeholder small, .project-draft-label { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.65rem; font-weight: 680; letter-spacing: 0.07em; text-transform: uppercase; }
 .project-content { display: flex; flex-direction: column; padding: 30px; }
-/* Persona-only numbered card label; hidden in the original design by default. */
+/* Golden-only numbered card label; hidden in the original design by default. */
 .project-file-index { display: none; }
 .project-content > p {
   color: var(--text-muted);

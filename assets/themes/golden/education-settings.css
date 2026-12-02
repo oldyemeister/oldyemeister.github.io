@@ -1,0 +1,335 @@
+/* Special-page-inspired composition: sky ribbon, serif echo and amber frame.
+   The credential remains ordinary document content, with room to grow below. */
+/* Frame/details progress lives on the card, its only reader. The timing
+   values come from scroll-animation-config.js via education-motion.js; the
+   trace only runs once that script has set them. */
+body.golden-design #education .education-card {
+  --education-ribbon-progress: 1;
+  --education-frame-progress: clamp(0, (var(--education-ribbon-progress) - var(--education-frame-start)) / (1 - var(--education-frame-start)), 1);
+  --education-details-progress: clamp(0, (var(--education-frame-progress) - var(--education-details-start)) / (1 - var(--education-details-start)), 1);
+}
+body.golden-design #education {
+  --education-mask-image: url('/assets/themes/golden/images/revival/education-mask-desktop.svg?v=2');
+  /* The mask's band rises above the section (160 of 1400 units) into About. */
+  --education-overhang: calc(160 / 1400);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow-x: clip;
+  overflow-y: visible;
+  min-height: 76rem;
+  padding-block: clamp(18rem, 20vw, 24rem) 14rem;
+  background: var(--palette-yellow);
+  color: var(--palette-black);
+  border: 0;
+}
+/* No divider line: the blue ribbon grows out of the yellow seam instead. */
+body.golden-design #about { border-bottom: 0; }
+body.golden-design #education > .education-sky-window {
+  position: absolute;
+  z-index: 0;
+  inset: calc(var(--education-overhang) * -100%) 0 0;
+  overflow: hidden;
+  background: var(--hero-sky);
+  --hero-texture-period: max(3.5px, calc(100vw * 7 / 1920));
+  mask-image: linear-gradient(var(--palette-white) 0 0), var(--education-mask-image);
+  mask-size: 100% 100%;
+  mask-mode: alpha;
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* About's stripes continue past its bottom edge as tapered tails; the shape
+   comes from about-stripe-tails.js, which reads About's mask. */
+body.golden-design #education > .about-stripe-tails {
+  position: absolute;
+  z-index: 1;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 12rem;
+  visibility: hidden;
+  background: var(--hero-sky);
+  pointer-events: none;
+}
+body.golden-design #education > .about-stripe-tails[data-ready] { visibility: visible; }
+/* The same treatment above About, where desktop stripes start at its top.
+   It lives in the hero stage (About clips its own overflow): above the hero
+   art, below the hero's flowers, copy and buttons. */
+body.golden-design #home .about-stripe-heads {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: 100%;
+  visibility: hidden;
+  background: var(--hero-sky);
+  pointer-events: none;
+}
+body.golden-design #home .about-stripe-heads[data-ready] { visibility: visible; }
+body.golden-design #education .education-sky-window > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+body.golden-design #education .education-sky-window::before { z-index: 1; }
+body.golden-design #education .education-ribbon-shine {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto auto 0;
+  width: 40%;
+  height: var(--education-shine-height, 55%);
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(110deg, transparent 20%, var(--palette-white) 50%, transparent 80%);
+  mix-blend-mode: screen;
+  transform: translateX(-110%);
+}
+body.golden-design #education .education-ribbon-shine[data-shining] {
+  animation: education-ribbon-shine var(--education-ribbon-shine-ms, 900ms) cubic-bezier(.33, 0, .67, 1) both;
+}
+@keyframes education-ribbon-shine {
+  0% { transform: translateX(-110%); opacity: 0; }
+  15%, 75% { opacity: .35; }
+  100% { transform: translateX(360%); opacity: 0; }
+}
+body.golden-design #education .education-title-echo {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--education-overhang) / (1 + var(--education-overhang)) * 100% + 3cqi);
+  left: 14%;
+  color: var(--palette-white);
+  opacity: .32;
+  font: italic 400 13.5cqi/1 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+  transform: rotate(-10deg);
+  user-select: none;
+}
+body.golden-design #education > .content-shell {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: min(72rem, calc(100% - 3.5rem));
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+}
+body.golden-design #education .education-section-heading {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 3.5rem;
+  padding-bottom: 1.125rem;
+}
+body.golden-design #education .education-section-heading::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -.5rem auto -.5rem -1.5rem;
+  width: 46%;
+  border-radius: 1rem;
+  background: var(--ref-row);
+}
+body.golden-design #education .education-section-heading::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: .625rem;
+  border-radius: 1rem;
+  background: var(--flower-cyan);
+}
+body.golden-design #education #education-heading {
+  width: fit-content;
+  margin: 0;
+  translate: none;
+  transform: none;
+  white-space: nowrap;
+  text-align: center;
+}
+body.golden-design #education #education-heading .kinetic-label {
+  width: auto;
+  padding: 0;
+  transform: none;
+}
+body.golden-design #education .education-horizontal-ribbons { display: none; }
+body.golden-design #education .education-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 4cqi, 4rem);
+  background: var(--palette-white);
+  border: clamp(8px, .9cqi, 14px) solid var(--config-orange);
+  border-radius: 1.5rem;
+  box-shadow: none;
+  color: inherit;
+}
+/* The SVG replaces only the paint, never the border's reserved layout space. */
+body.golden-design #education .education-frame-trace { display: none; }
+body.golden-design #education[data-frame-tracing] .education-card { border-color: transparent; }
+body.golden-design #education[data-frame-tracing] .education-frame-trace {
+  display: block;
+  position: absolute;
+  inset: calc(-1 * var(--education-frame-border));
+  width: calc(100% + 2 * var(--education-frame-border));
+  height: calc(100% + 2 * var(--education-frame-border));
+  pointer-events: none;
+  overflow: visible;
+}
+body.golden-design #education .education-frame-trace rect {
+  stroke: var(--config-orange);
+  stroke-width: var(--education-frame-border);
+  stroke-dashoffset: calc(1 - var(--education-frame-progress));
+}
+body.golden-design #education[data-frame-tracing] :is(.education-details, .education-descriptor) {
+  opacity: calc(var(--education-details-opacity) + (1 - var(--education-details-opacity)) * var(--education-details-progress));
+  translate: 0 calc(var(--education-details-offset) * (1 - var(--education-details-progress)));
+}
+body.golden-design #education .education-details {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr);
+  align-items: center;
+  column-gap: clamp(2rem, 4cqi, 4rem);
+  row-gap: 1.25rem;
+}
+body.golden-design #education .education-heading-row { display: contents; }
+body.golden-design #education .education-logo {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+body.golden-design #education .education-details:has(.education-honors) .education-logo { grid-row: 1 / 5; }
+body.golden-design #education .education-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: none;
+}
+body.golden-design #education .education-logo-fallback {
+  color: var(--palette-blue);
+  font: 700 1.5rem/1.2 var(--content-font);
+}
+body.golden-design #education .education-details h3 {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.75rem, 2.8cqi, 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-transform: none;
+  text-wrap: balance;
+}
+body.golden-design #education .education-program {
+  grid-column: 2;
+  max-width: 45ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.25cqi, 1.2rem);
+  line-height: 1.6;
+}
+body.golden-design #education .education-dates {
+  grid-column: 2;
+  width: fit-content;
+  margin: .25rem 0 0;
+  padding: .625rem .875rem;
+  background: var(--ref-row);
+  color: var(--palette-olive);
+  font-size: .94rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+body.golden-design #education .education-honors {
+  grid-column: 2;
+  display: grid;
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--palette-black);
+  font-size: .94rem;
+  line-height: 1.5;
+}
+body.golden-design #education .education-honors li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+}
+body.golden-design #education .education-honor-name {
+  position: relative;
+  overflow: hidden;
+  padding: .375rem .625rem;
+  background: var(--config-orange);
+  font-weight: 700;
+}
+body.golden-design #education .education-honor-name::after {
+  content: '';
+  position: absolute;
+  inset: -30% auto -30% 0;
+  width: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(110deg, transparent, var(--palette-white), transparent);
+  transform: translateX(-180%);
+}
+body.golden-design #education .education-honor-name[data-shining]::after {
+  animation: education-honor-shine var(--education-honor-shine-ms, 650ms) cubic-bezier(.33, 0, .67, 1) both;
+}
+@keyframes education-honor-shine {
+  0% { transform: translateX(-180%); opacity: 0; }
+  15%, 75% { opacity: .4; }
+  100% { transform: translateX(320%); opacity: 0; }
+}
+body.golden-design #education .education-honor-terms { font-weight: 400; }
+body.golden-design #education .education-descriptor {
+  max-width: 65ch;
+  margin: 2rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--palette-gold);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+@media (max-width: 899px) {
+  body.golden-design #education {
+    --education-mask-image: url('/assets/themes/golden/images/revival/education-mask-mobile.svg?v=2');
+    --education-overhang: calc(120 / 1700);
+    min-height: 52rem;
+    padding-block: clamp(12rem, 38vw, 18rem) 12rem;
+  }
+  body.golden-design #education .education-title-echo {
+    top: calc(var(--education-overhang) / (1 + var(--education-overhang)) * 100% + 7cqi);
+    left: 6%;
+    font-size: 16cqi;
+  }
+  body.golden-design #education > .content-shell { width: min(100% - 2.5rem, 42.5rem); }
+  body.golden-design #education .education-section-heading { margin-bottom: 2.5rem; }
+  body.golden-design #education #education-heading { font-size: clamp(2.25rem, 8.5cqi, 3rem); }
+  body.golden-design #education .education-card { padding: 1.5rem; border-radius: 1rem; }
+  body.golden-design #education .education-details { display: flex; flex-direction: column; gap: 1.25rem; text-align: center; }
+  body.golden-design #education .education-logo { order: -1; width: min(100%, 16rem); margin-bottom: .75rem; }
+  body.golden-design #education .education-details h3 { font-size: clamp(1.5rem, 5.5cqi, 2rem); }
+  body.golden-design #education .education-dates { font-size: .875rem; }
+  body.golden-design #education .education-honors { font-size: .875rem; }
+  body.golden-design #education .education-honors li { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.golden-design #education[data-frame-tracing] .education-card { border-color: var(--config-orange); }
+  body.golden-design #education[data-frame-tracing] .education-frame-trace { display: none; }
+  body.golden-design #education[data-frame-tracing] :is(.education-details, .education-descriptor) { opacity: 1; translate: none; }
+  body.golden-design #education .education-ribbon-shine[data-shining],
+  body.golden-design #education .education-honor-name[data-shining]::after { animation: none; opacity: 0; }
+}

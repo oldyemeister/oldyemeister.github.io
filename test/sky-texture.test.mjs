@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { skyTextureGeometry } from '../assets/js/sky-texture.js';
+import { skyTextureGeometry } from '../assets/js/sky.js';
 test('sky rows, phase and period remain on the device grid across responsive SVG scales', () => {
   for (const width of [375, 899, 900, 1440, 1920]) for (const dpr of [1, 2]) for (const scale of [.60066, 1.5377, 1.7685]) {
     const origin = -401.4285, g = skyTextureGeometry(width, scale, dpr, origin);

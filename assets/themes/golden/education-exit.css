@@ -1,0 +1,19 @@
+/* Keep the live section boxes, anchors, and the Education entrance intact.
+   The existing ribbon/title and framed card retreat together beneath the next section. */
+body.golden-design #education[data-education-exit-outgoing] > :is(.education-sky-window, .content-shell) {
+  translate: 0 var(--education-exit-offset, 0px);
+}
+body.golden-design #education[data-education-exit-moving] > :is(.education-sky-window, .content-shell) {
+  will-change: translate;
+}
+body.golden-design #main-content > .page-section[data-education-exit-incoming] {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.golden-design #education[data-education-exit-outgoing] > :is(.education-sky-window, .content-shell) {
+    translate: none;
+    will-change: auto;
+  }
+}

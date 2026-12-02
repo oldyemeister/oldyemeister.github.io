@@ -1,0 +1,338 @@
+@font-face {
+  font-family: 'Permanent Marker';
+  src: url('/assets/themes/golden/fonts/PermanentMarker-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* 1. Upgraded CRT TV cabinet housing, flush antennas, recessed bezel,
+   aligned speaker grille & status LED over /projects/donkey-kong/'s baseline. */
+body.golden-tv-screen .golden-tv {
+  --tv-shell-top: #262b35;
+  --tv-shell-mid: #141820;
+  --tv-shell-bot: #0b0d12;
+  --tv-sky: var(--hero-sky, #04C4EB);
+  position: relative;
+  border: 3px solid var(--tv-ink);
+  background: linear-gradient(176deg, var(--tv-shell-top) 0%, var(--tv-shell-mid) 28%, var(--tv-shell-bot) 100%);
+  box-shadow:
+    inset 0 2px 0 rgb(255 253 243 / .14),
+    inset 0 -3px 0 rgb(0 0 0 / .6),
+    0.5rem 0.625rem 0 rgb(8 8 8 / .24);
+  margin-bottom: calc(var(--tv-feet-height) + 5.75rem);
+}
+
+/* Align the black antenna base flush on the 3px black top border so it
+   blends cleanly instead of stepping into the charcoal casing highlight. */
+body.golden-tv-screen .tv-antennas {
+  bottom: calc(100% - 1.5px);
+}
+
+body.golden-tv-screen .tv-frame-cabinet > :is(.game-board-wrap, .imu-scene) {
+  position: relative;
+  border: 4px solid var(--tv-ink);
+  box-shadow:
+    inset 0 8px 18px rgb(0 0 0 / .92),
+    inset 0 0 0 1px rgb(255 253 243 / .08),
+    0 1px 0 rgb(255 253 243 / .14);
+}
+
+body.golden-tv-screen .tv-frame-cabinet > :is(.game-board-wrap, .imu-scene)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(128deg,
+    rgb(255 253 243 / .1) 0%,
+    rgb(255 253 243 / .03) 18%,
+    transparent 44%);
+}
+
+body.golden-tv-screen .tv-frame-hardware .tv-frame-grille {
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / .75));
+}
+
+body.golden-tv-screen .tv-power-led {
+  position: absolute;
+  top: -0.75rem;
+  right: 0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--tv-ink);
+  background: var(--palette-amber, #F4A006);
+  box-shadow: 0 0 6px rgb(244 160 6 / .65);
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+body.golden-tv-screen .golden-tv[data-boot-state="booting"] .tv-power-led {
+  background: var(--tv-sky);
+  box-shadow: 0 0 10px var(--tv-sky), 0 0 2px var(--tv-paper);
+}
+body.golden-tv-screen .golden-tv[data-boot-state="running"] .tv-power-led {
+  background: #4cf48c;
+  box-shadow: 0 0 8px rgb(76 244 140 / .8), 0 0 2px var(--tv-paper);
+}
+
+body.golden-tv-screen .golden-tv .tv-secondary-controls .game-action-button::before,
+body.golden-tv-screen .tv-leg button::before {
+  box-shadow: inset 0 -2px 0 #c6c0ab, inset 0 1px 0 #ffffff;
+}
+
+body.golden-tv-screen .golden-tv .golden-game-start {
+  background: radial-gradient(circle at 50% 42%, rgb(11 17 24 / .36), rgb(8 8 8 / .72));
+}
+
+/* 2. Unified dark front-loading media drive bay + slot-clipped CD / Floppy. */
+body.golden-tv-screen .tv-drive-bay {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 4% 0.625rem;
+  padding: 0.4375rem 0.75rem;
+  border: 2px solid var(--tv-ink);
+  border-radius: 0.4375rem;
+  background: linear-gradient(180deg, #1e232c 0%, #13171f 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 253 243 / .1),
+    inset 0 -2px 0 rgb(0 0 0 / .65),
+    0 2px 0 rgb(0 0 0 / .35);
+}
+
+body.golden-tv-screen .tv-drive-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+body.golden-tv-screen .tv-drive-lamp {
+  flex: none;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--palette-amber, #F4A006);
+  border: 1px solid var(--tv-ink);
+  box-shadow: 0 0 5px rgb(244 160 6 / .55);
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+body.golden-tv-screen .golden-tv[data-boot-state="booting"] .tv-drive-lamp {
+  background: var(--tv-sky);
+  box-shadow: 0 0 8px var(--tv-sky);
+}
+body.golden-tv-screen .golden-tv[data-boot-state="running"] .tv-drive-lamp {
+  background: #4cf48c;
+  box-shadow: 0 0 6px rgb(76 244 140 / .85);
+}
+
+body.golden-tv-screen .tv-drive-deck {
+  position: relative;
+  width: clamp(9.5rem, 26cqi, 15rem);
+  height: 0.5625rem;
+  border: 1.5px solid #040608;
+  border-radius: 0.3125rem;
+  background: #06080c;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .95), 0 1px 0 rgb(255 253 243 / .14);
+}
+
+/* Clip only at the upper slot mouth so the disc glides cleanly inside it. */
+body.golden-tv-screen .tv-drive-mouth {
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  top: 50%;
+  height: 5.5rem;
+  clip-path: inset(0 0 0 0);
+  pointer-events: none;
+}
+
+body.golden-tv-screen .tv-drive-tray {
+  position: absolute;
+  left: 11%;
+  top: 0;
+  width: 78%;
+  height: 0.6875rem;
+  background: linear-gradient(#3b4148, #585f67 60%, #232830 100%);
+  border-bottom: 1.5px solid var(--tv-ink);
+  clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+  transform-origin: top center;
+  transition: transform 240ms cubic-bezier(.32, 0, .22, 1), opacity 200ms ease;
+}
+body.golden-tv-screen .golden-tv[data-boot-state="running"] .tv-drive-tray {
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+/* Subtle cue on the right side of the bay while idle; vanishes once booted. */
+body.golden-tv-screen .tv-drive-cue {
+  justify-self: end;
+  color: rgb(255 253 243 / .7);
+  font: 700 0.6875rem/1 'Golden Slim Local', Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: opacity 200ms ease;
+}
+body.golden-tv-screen .golden-tv:not([data-boot-state="idle"]) .tv-drive-cue {
+  opacity: 0;
+}
+
+/* Partially-inserted CD / Floppy emerging cleanly from the dark slot mouth. */
+body.golden-tv-screen .tv-media-eject {
+  position: absolute;
+  left: 50%;
+  top: -0.75rem;
+  z-index: 5;
+  width: clamp(6.5rem, 16.5cqi, 9rem);
+  aspect-ratio: 1.65;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, 0) rotate(-1.5deg);
+  transition: transform 220ms cubic-bezier(.22, .8, .25, 1);
+  touch-action: manipulation;
+  container-type: inline-size;
+}
+body.golden-tv-screen .tv-media-eject:hover:enabled,
+body.golden-tv-screen .tv-media-eject:focus-visible {
+  transform: translate(-50%, -0.25rem) rotate(0deg) scale(1.03);
+}
+body.golden-tv-screen .tv-media-eject:focus-visible {
+  outline: 3px solid var(--tv-sky);
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+body.golden-tv-screen .tv-media-eject[hidden] {
+  display: none;
+}
+
+body.golden-tv-screen .tv-media-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1.5px solid #868e92;
+  background: conic-gradient(from 28deg, #c1c7c9, #edf0ed 14%, #a7b1b7 29%,
+    #d3dce0 40%, #f4eee6 53%, #b8b3b7 67%, #aab5ba 77%, #e4e9e5 89%, #c1c7c9);
+  box-shadow: 0 2px 0 #70777a, 0 5px 10px rgb(0 0 0 / .45);
+}
+body.golden-tv-screen .tv-media-face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 26%, rgb(255 255 250 / .62) 48%, rgb(255 255 255 / .24) 56%, transparent 74%);
+  pointer-events: none;
+}
+body.golden-tv-screen .tv-media-face::after {
+  content: '';
+  position: absolute;
+  inset: 41%;
+  border-radius: 50%;
+  background: #1b2027;
+  border: 1.5px solid #9a9d9c;
+  box-shadow: inset 0 2px 1px #666e70, 0 0 0 1.4cqw rgb(241 242 237 / .5);
+}
+
+body.golden-tv-screen .tv-media-label {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  white-space: nowrap;
+  color: #2f2737;
+  font: 400 10.5cqw/1 'Permanent Marker', cursive;
+  transform: translateX(-50%) rotate(-1deg) scaleY(.82);
+}
+
+/* Floppy medium for Donkey Kong & IMU Sandbox: label oriented cleanly
+   across the protruding lower half so the title reads clearly below the slot. */
+body.golden-tv-screen .tv-media-eject[data-medium="floppy"] {
+  top: -1.125rem;
+  width: clamp(5.75rem, 14.5cqi, 7.75rem);
+  aspect-ratio: 1.3;
+}
+body.golden-tv-screen .tv-media-eject[data-medium="floppy"] .tv-media-face {
+  border-radius: 4% 4% 7% 7%;
+  border: 2px solid #171b20;
+  background: #47545d;
+  box-shadow: inset 0 2px 0 #879296, 0 3px 0 #282f34, 0 6px 10px rgb(0 0 0 / .45);
+}
+body.golden-tv-screen .tv-media-eject[data-medium="floppy"] .tv-media-face::before {
+  inset: 0 20% 68%;
+  background: linear-gradient(90deg, #9aa2a4, #dce0dd 45%, #384047 46% 64%, #c3c9c8 65%, #8d9699);
+}
+body.golden-tv-screen .tv-media-eject[data-medium="floppy"] .tv-media-face::after {
+  inset: 40% 8% 8%;
+  border-radius: 4%;
+  border: 0;
+  background: #ede6d3;
+  box-shadow: inset 0 1cqw #c8b990;
+}
+body.golden-tv-screen .tv-media-eject[data-medium="floppy"] .tv-media-label {
+  z-index: 1;
+  bottom: 20%;
+  font-size: 10.2cqw;
+  transform: translateX(-50%) rotate(-1deg) scaleY(.92);
+}
+
+/* 3. CRT power-on beam (without full-screen explosion). */
+body.golden-tv-screen .tv-crt-power-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, #ffffff 0%, #a0f4ff 35%, var(--tv-sky) 75%, transparent 100%);
+  mix-blend-mode: screen;
+}
+
+/* Give the TV more breathing room and screen size across desktop viewports. */
+@media (min-width: 1000px) {
+  body.golden-tv-screen .game-entry {
+    --tv-stage-width: max(26rem, min(58rem, calc(114svh - 13.5rem)));
+    grid-template-columns: minmax(14rem, .55fr) minmax(0, 1.85fr);
+  }
+  body.golden-tv-screen .game-entry.game-entry-imu {
+    --tv-stage-width: max(28rem, min(56rem, calc(108svh - 13.5rem)));
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  body.golden-tv-screen .game-entry {
+    --tv-stage-width: min(70vw, calc((100svh - 11.5rem) / .783));
+    width: calc(100% - 3rem);
+    grid-template-columns: minmax(14rem, 1fr) minmax(0, var(--tv-stage-width));
+  }
+  body.golden-tv-screen .game-entry .golden-tv {
+    margin-top: calc(var(--tv-antenna-height) + 0.25rem);
+  }
+  body.golden-tv-screen .game-entry.game-entry-imu {
+    --tv-stage-width: min(68vw, calc((100svh - 11.5rem - var(--game-intro-height, 6.5rem)) / .78));
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  body.golden-tv-screen .tv-frame-cabinet {
+    padding: 3.5% 2.5% 1.5% 3%;
+  }
+  body.golden-tv-screen .tv-drive-bay {
+    margin: 0 3% 0.5rem;
+    padding: 0.375rem 0.5rem;
+    gap: 0.5rem;
+  }
+  body.golden-tv-screen .tv-drive-cue { display: none; }
+  body.golden-tv-screen .tv-drive-bay { grid-template-columns: auto 1fr; }
+  body.golden-tv-screen .tv-drive-deck { justify-self: center; }
+  body.golden-tv-screen .tv-media-eject { width: 5.75rem; }
+  body.golden-tv-screen .tv-media-eject[data-medium="floppy"] { width: 5.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.golden-tv-screen .tv-drive-tray { transition: none; }
+  body.golden-tv-screen .tv-media-eject { transition: none; }
+}

@@ -1,0 +1,28 @@
+/* Only project entry uses this cover; existing page/section wipes stay intact. */
+body.golden-design .diamond-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+body.golden-design .diamond-wipe i {
+  position: absolute;
+  background: var(--golden-yellow);
+  transform: rotate(45deg) scale(0);
+}
+html.golden-diamond body.golden-design .page-wipe {
+  visibility: hidden;
+}
+html.golden-diamond body.golden-design .diamond-wipe {
+  visibility: visible;
+  pointer-events: auto;
+}
+html.golden-diamond.golden-arriving body.golden-design .diamond-wipe,
+html.golden-diamond-covered body.golden-design .diamond-wipe {
+  background: var(--golden-yellow);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.golden-diamond body.golden-design .diamond-wipe { display: none; }
+}

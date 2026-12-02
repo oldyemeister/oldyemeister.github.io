@@ -3,7 +3,7 @@ import { readFile, readdir, writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, dirname, relative } from 'node:path';
-import { personaPreview } from '../templates/persona/render.mjs';
+import { goldenPreview } from '../templates/golden/render.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const production = process.argv.includes('--production');
@@ -16,6 +16,7 @@ function loadYaml(path) {
 }
 const data = loadYaml('_data/content.yml');
 const config = loadYaml('_config.yml');
+const buildTime = new Date();
 
 function frontMatter(source) {
   const match = source.match(/^---\n([\s\S]*?)\n---\n/);
@@ -197,6 +198,7 @@ function applyFilters(expression, environment) {
         value = `${origin}${baseurl}${path.startsWith('/') ? '' : '/'}${path}`;
       }
     }
+    if (name === 'date' && value instanceof Date && valueOf(argument, environment) === '%Y') value = value.getFullYear();
     if (name === 'jsonify') value = JSON.stringify(value);
     if (name === 'escape') value = String(value ?? '').replace(/[&<>"']/g,
       character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
@@ -291,6 +293,21 @@ async function assetContent(sitePath) {
   return finalAssets.get(sitePath);
 }
 
+function minifyCss(css) {
+  const preserved = [];
+  const hold = (token) => `\u0000${preserved.push(token) - 1}\u0000`;
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    // Match quoted url()s before unquoted url() so inner parens (e.g. SVG filter='url(%23n)') stay intact.
+    .replace(/url\(\s*(?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|[^)"']+)\s*\)|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'/g, hold)
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};,])\s*/g, '$1')
+    .replace(/([^\s]):\s+/g, '$1:')
+    .replace(/;}/g, '}')
+    .replace(/\u0000(\d+)\u0000/g, (_, index) => preserved[Number(index)])
+    .trim();
+}
+
 // A page's stylesheets become one file, concatenated in their original cascade
 // order, with relative url()s rewritten so fonts still resolve.
 async function bundleStyles(html) {
@@ -299,26 +316,29 @@ async function bundleStyles(html) {
   if (links.length < 2) return html;
   const parts = [];
   for (const [, sitePath] of links) {
-    let css = (await assetContent(sitePath)).replace(/url\((['"]?)(?!data:|#|\/|https?:)([^'")]+)\1\)/g,
-      (_, quote, url) => `url(${quote}${new URL(url, `https://site${sitePath}`).pathname}${quote})`);
-    if (sitePath === '/assets/themes/persona/style.css' && head.includes('/hero-poster.css')) {
+    // Only rewrite top-level relative url(...) values; leave quoted data: URIs (and inner SVG url(%23...)) untouched.
+    let css = (await assetContent(sitePath)).replace(
+      /url\(\s*(?:"data:[^"]*"|'data:[^']*'|data:[^)]+)\s*\)|url\((['"]?)(?!data:|#|%23|\/|https?:)([^'")]+)\1\)/g,
+      (match, quote, url) => (url ? `url(${quote}${new URL(url, `https://site${sitePath}`).pathname}${quote})` : match)
+    );
+    if (sitePath === '/assets/themes/golden/style.css' && head.includes('/hero-poster.css')) {
       // The poster wraps to the metrics of this small display face on phones.
-      const fontPath = '/assets/themes/persona/fonts/slim-latin.woff';
+      const fontPath = '/assets/themes/golden/fonts/slim-latin.woff';
       const font = await readFile(resolve(destination, fontPath.slice(1)));
       css = css.replace(fontPath, `data:font/woff;base64,${font.toString('base64')}`);
     }
     // Ship the yellow silhouettes with the render-blocking stylesheet. A missing
     // mask is transparent, exposing the full blue sky during a cold load.
     if (sitePath.endsWith('/hero-poster.css') || sitePath.endsWith('/education-settings.css')) {
-      const masks = css.matchAll(/url\(["'](\/assets\/themes\/persona\/images\/revival\/(?:education-)?mask-(?:desktop|mobile)\.svg)\?v=\d+["']\)/g);
+      const masks = css.matchAll(/url\(["'](\/assets\/themes\/golden\/images\/revival\/(?:education-)?mask-(?:desktop|mobile)\.svg)\?v=\d+["']\)/g);
       for (const [reference, maskPath] of [...masks]) {
         const mask = await readFile(resolve(destination, maskPath.slice(1)));
         css = css.replace(reference, `url("data:image/svg+xml;base64,${mask.toString('base64')}")`);
       }
     }
-    parts.push(`/* ${sitePath} */\n${css}`);
+    parts.push(css);
   }
-  const bundle = parts.join('\n');
+  const bundle = minifyCss(parts.join('\n'));
   const bundlePath = `/assets/bundles/${hash(bundle)}.css`;
   await mkdir(resolve(destination, 'assets/bundles'), { recursive: true });
   await writeFile(resolve(destination, bundlePath.slice(1)), bundle);
@@ -341,20 +361,21 @@ async function versionReferences(html) {
 
 const finalizePage = async (html) => versionReferences(await bundleStyles(html));
 
-// The /original/ and /persona/ copies stay reachable but out of search results;
+// The /original/ and /golden/ copies stay reachable but out of search results;
 // each copy's canonical link still points at the root page.
 const noindex = (html) => html.replace('</head>', '  <meta name="robots" content="noindex, follow">\n  </head>');
 
 async function buildPage(sourcePath, outputPath) {
   const source = await readFile(resolve(root, sourcePath), 'utf8');
   const { page, body } = frontMatter(source);
+  if (production && page.published === false) return page;
   page.url = `/${outputPath.replace(/(^|\/)index\.html$/, '$1')}`;
   page.og_type = page.url === '/' ? 'website' : 'article';
   page.project = outputPath.startsWith('projects/');
   // Game pages name their content.yml block; its description feeds the meta tags.
   if (page.content_key && !page.description) page.description = data[page.content_key]?.description;
   const pageEnvironment = {
-    site: { ...config, data: { content: data } }, site_content: data, laser: data.laser,
+    site: { ...config, time: buildTime, data: { content: data } }, site_content: data, laser: data.laser,
     game: data.donkey_kong, imu: data.imu_sandbox, page
   };
   let renderedBody = sourcePath.endsWith('.md') ? markdownToHtml(body) : render(body, pageEnvironment);
@@ -372,7 +393,8 @@ async function buildPage(sourcePath, outputPath) {
     .replace('{{ content }}', renderedBody);
   const output = render(assembled, { ...pageEnvironment, content: renderedBody });
   await mkdir(dirname(resolve(destination, outputPath)), { recursive: true });
-  await writeFile(resolve(destination, outputPath), await finalizePage(production ? personaPreview(output, '', true, data.ui, data) : output));
+  const rootHtml = production || outputPath.startsWith('effect') ? goldenPreview(output, '', true, data.ui, data) : output;
+  await writeFile(resolve(destination, outputPath), await finalizePage(outputPath === '404.html' || outputPath.startsWith('effect') ? noindex(rootHtml) : rootHtml));
   if (production) {
     const originalPath = resolve(destination, 'original', outputPath);
     const original = output.replace(/href="(\/[^"#?]*)([^" ]*)"/g, (match, path, suffix) =>
@@ -381,10 +403,10 @@ async function buildPage(sourcePath, outputPath) {
     await mkdir(dirname(originalPath), { recursive: true });
     await writeFile(originalPath, await finalizePage(noindex(original)));
   }
-  // Retain /persona/ for preview links and existing bookmarks.
-  const alternatePath = resolve(destination, 'persona', outputPath);
+  // Retain /golden/ for preview links and existing bookmarks.
+  const alternatePath = resolve(destination, 'golden', outputPath);
   await mkdir(dirname(alternatePath), { recursive: true });
-  await writeFile(alternatePath, await finalizePage(noindex(personaPreview(output, '/persona', true, data.ui, data))));
+  await writeFile(alternatePath, await finalizePage(noindex(goldenPreview(output, '/golden', true, data.ui, data))));
   return page;
 }
 
@@ -404,11 +426,14 @@ for (const entry of (await readdir(resolve(root, 'projects'), { withFileTypes: t
     .find(path => existsSync(resolve(root, path)));
   if (source) projectPages.push({ source, output: `projects/${entry.name}/index.html` });
 }
-const pages = [{ source: 'index.html', output: 'index.html' }, ...projectPages, { source: '404.html', output: '404.html' }];
+const effectPages = ['effect1', 'effect2', 'effect3']
+  .filter(name => (!production || process.argv.includes('--project-previews')) && existsSync(resolve(root, `${name}/index.html`)))
+  .map(name => ({ source: `${name}/index.html`, output: `${name}/index.html` }));
+const pages = [{ source: 'index.html', output: 'index.html' }, ...projectPages, ...effectPages, { source: '404.html', output: '404.html' }];
 const published = [];
 for (const { source, output } of pages) {
   const page = await buildPage(source, output);
-  if (page.published !== false && output !== '404.html') published.push(page.url);
+  if (page.published !== false && output !== '404.html' && !output.startsWith('effect')) published.push(page.url);
 }
 
 const siteUrl = `${String(config.url || '').replace(/\/$/, '')}${String(config.baseurl || '').replace(/\/$/, '')}`;
@@ -417,7 +442,7 @@ await writeFile(resolve(destination, 'sitemap.xml'), `<?xml version="1.0" encodi
 ${published.map(url => `  <url><loc>${siteUrl}${url}</loc></url>`).join('\n')}
 </urlset>
 `);
-// The /original/ and /persona/ copies aren't disallowed here: crawlers must be
+// The /original/ and /golden/ copies aren't disallowed here: crawlers must be
 // able to fetch them to see their noindex tag.
 await writeFile(resolve(destination, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
 process.stdout.write(`${destination}\n`);

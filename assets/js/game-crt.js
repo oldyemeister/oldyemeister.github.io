@@ -3,7 +3,7 @@ import { configureScreen, appendCrtLayers } from './crt-effect.js';
 
 // Independent of each game's start, pause, reset, input and rendering loops.
 export function initGameCrt(document, window, settings = CRT_SETTINGS) {
-  const television = document.querySelector('.persona-tv-screen .persona-tv');
+  const television = document.querySelector('.golden-tv-screen .golden-tv');
   const stage = television?.querySelector('[data-game-wrap], [data-imu-scene]');
   const controls = television?.querySelector('.tv-secondary-controls');
   if (!stage || !controls || !settings.enabled || controls.querySelector('[data-game-crt]')) return;

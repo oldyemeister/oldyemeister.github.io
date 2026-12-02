@@ -1,0 +1,41 @@
+---
+title: "Laser Puzzle · Console preview"
+description: "A scroll-driven disc console for Laser Puzzle, alongside the project collection."
+page_class: console-preview
+published: false
+---
+<link rel="stylesheet" href="/assets/themes/golden/console-preview/console.css">
+<div class="console-runway">
+  <div class="console-spread">
+    <nav class="disc-library" aria-label="Project directory">
+      <h1>Projects<span>.</span></h1>
+      <div class="disc-titles">
+        {% for project in site_content.projects %}
+        <a href="{{ project.live_url }}" class="disc-title">
+          <img alt="" src="{{ project.image.poster | default: project.image.path }}">
+          <span>{{ project.title }}</span><b aria-hidden="true">↗</b>
+        </a>
+        {% endfor %}
+      </div>
+    </nav>
+    <section class="disc-feature" aria-label="Laser Puzzle console">
+      <div class="disc-scene">
+        <div class="disc-tv">
+          <div class="disc-glass"><video muted playsinline loop preload="none" poster="/assets/images/projects/laser/laser-preview.png" src="/assets/images/projects/laser/laser-preview.mp4" aria-label="Laser Puzzle gameplay preview"></video></div>
+          <div class="disc-speaker" aria-hidden="true"><i></i><i></i></div>
+        </div>
+        <div class="disc-machine" aria-hidden="true"><i></i></div>
+        <div class="disc-drive" aria-hidden="true"><div class="disc-carriage">
+          <div class="disc-tray"></div><div class="disc-flight"><div class="disc-tilt"><div class="disc-media"><span>Laser<br>Puzzle</span></div></div></div>
+        </div></div>
+        <div class="disc-slot" aria-hidden="true"></div>
+      </div>
+      <div class="disc-caption">
+        <div><h2>Laser Puzzle</h2><p>Turn the mirrors. Guide the beam to its targets.</p></div>
+        <a class="disc-start" href="/projects/laser/" aria-label="Start Laser Puzzle">Start <span aria-hidden="true">▶</span></a>
+      </div>
+      <p class="disc-hint">↓ Scroll to assemble</p>
+    </section>
+  </div>
+</div>
+<script type="module" src="/assets/themes/golden/console-preview/console.js"></script>

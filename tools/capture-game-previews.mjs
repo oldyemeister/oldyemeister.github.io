@@ -14,7 +14,7 @@ import { join, resolve } from 'node:path';
 
 const DEBUG_URL = process.env.GAME_PREVIEW_DEBUG_URL || 'http://127.0.0.1:9234';
 // The original design loads each game as soon as its canvas is visible,
-// without the Persona "Start" gate.
+// without the Golden "Start" gate.
 const SITE_URL = process.env.GAME_PREVIEW_SITE_URL || 'http://127.0.0.1:8766/original';
 const OUTPUT_DIRECTORY = resolve('assets/images/projects');
 const CAPTURE_FPS = 30;

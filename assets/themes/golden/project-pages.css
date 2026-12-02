@@ -1,0 +1,438 @@
+/* Project reading surfaces only. The TV, game controls and demo scene keep
+   their existing styles; no page-level tokens or gameplay selectors change. */
+body.golden-design :is(.laser-intro, .laser-notes, .case-study-hero, .case-study-layout) {
+  background: var(--palette-yellow);
+  color: var(--palette-black);
+  border: 0;
+  border-radius: 0;
+}
+/* Long-form case studies use the quieter gold field; playable project pages
+   keep their brighter yellow stage around the televisions and controls. */
+body.golden-design :is(.case-study, .case-study-hero, .case-study-layout) {
+  background: var(--palette-gold);
+}
+body.golden-design :is(.laser-intro, .laser-notes) > .content-shell {
+  background: transparent;
+  color: var(--palette-black);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+body.golden-design :is(.laser-intro, .laser-notes, .case-study) :is(p, li, dt, dd, a, figcaption, strong, em, th, td) {
+  color: var(--palette-olive);
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+body.golden-design :is(.laser-intro, .laser-notes, .case-study) :is(h1, h2) {
+  color: var(--palette-black);
+  -webkit-text-fill-color: currentColor;
+  font-family: 'Golden Slim Wide', 'Golden Slim Local', sans-serif;
+  font-weight: 300;
+  letter-spacing: -.02em;
+  line-height: 1.12;
+  text-wrap: balance;
+  border: 0;
+  padding: 0;
+}
+/* Let animated letters inherit the title ink instead of the legacy panel ink. */
+:root body.golden-design :is(.laser-intro, .laser-notes, .case-study) :is(h1, h2) span {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+:root body.golden-design :is(.laser-intro, .laser-notes, .case-study) :is(h1, h2, h1 .kinetic-letter, h2 .kinetic-letter) {
+  -webkit-text-stroke: 1.5px var(--palette-white);
+  paint-order: stroke fill;
+}
+body.golden-design :is(.laser-intro, .case-study-hero) h1 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 4.5vw, 4.25rem);
+  overflow-wrap: anywhere;
+}
+body.golden-design .case-study-hero h1 .kinetic-word {
+  max-width: 100%;
+  white-space: normal;
+}
+body.golden-design :is(.laser-notes, .case-study-prose) h2 {
+  font-size: clamp(1.8rem, 2.6vw, 2.7rem);
+}
+body.golden-design .laser-notes h2::after { display: none; }
+body.golden-design :is(.laser-intro, .laser-notes, .case-study) a {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+}
+body.golden-design :is(.laser-intro, .laser-notes, .case-study) a:hover {
+  color: var(--palette-black);
+  text-decoration-thickness: 2px;
+}
+/* Letter-animated links split words into inline-blocks, which a text underline
+   skips (it would only draw under the spaces). Rule the whole link instead. */
+body.golden-design :is(.laser-intro, .laser-notes, .case-study) a.kinetic-text {
+  text-decoration: none;
+  padding-bottom: .12em;
+  border-bottom: 1px solid currentColor;
+}
+body.golden-design :is(.laser-intro, .laser-notes, .case-study) a.kinetic-text:hover {
+  box-shadow: 0 1px 0 currentColor;
+}
+body.golden-design :is(.laser-intro, .laser-notes, .case-study) a:focus-visible {
+  outline: 2px solid var(--palette-black);
+  outline-offset: 0.3125rem;
+}
+body.golden-design .laser-intro {
+  padding-block: clamp(2rem, 5vw, 4rem) 1.25rem;
+}
+body.golden-design .laser-intro-layout {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+}
+body.golden-design .laser-description {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+body.golden-design .laser-objective {
+  margin: 0 0 1.125rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+body.golden-design .laser-intro .collaborator-byline {
+  margin: 1rem 0 0;
+  font-size: .875rem;
+}
+body.golden-design .laser-notes {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+body.golden-design .laser-notes .two-column-section {
+  grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: start;
+  border-top: 2px solid var(--palette-olive);
+  padding-top: 2rem;
+}
+body.golden-design .laser-notes .section-body {
+  max-width: 70ch;
+  min-width: 0;
+}
+body.golden-design .laser-notes .section-body > p {
+  color: var(--palette-olive);
+  margin: 0 0 1.125rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  letter-spacing: normal;
+}
+body.golden-design .laser-notes .section-body > h3 {
+  color: var(--palette-black);
+  margin: 1.75rem 0 0.5rem;
+  font: 750 1rem/1.4 var(--content-font);
+  letter-spacing: normal;
+  text-transform: none;
+}
+body.golden-design .laser-notes .section-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+body.golden-design .laser-notes .section-body :is(th, td) {
+  border: 1px solid var(--palette-gold);
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+body.golden-design .laser-notes .section-body th {
+  color: var(--palette-black);
+  background: var(--palette-gold);
+}
+body.golden-design .laser-notes .dk-sprite-table img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 7.5rem;
+  image-rendering: pixelated;
+  border: 1px solid var(--palette-olive);
+}
+body.golden-design .laser-notes .project-source-note {
+  border-top: 1px solid var(--palette-gold);
+  padding-top: 1rem;
+  font-size: .875rem;
+}
+body.golden-design .laser-notes .project-metrics dt { color: var(--palette-black); }
+/* P4G battle-result stat stack (docs/design-reference.md, item 5): a black
+   icon block beside each stat, large slanted wide numerals, ALL-CAPS label.
+   DOM order (value, then label) is unchanged. */
+body.golden-design .project-metrics {
+  gap: 1.125rem clamp(1rem, 3vw, 2rem);
+  border: 0;
+}
+body.golden-design .project-metrics > div {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  column-gap: 0.875rem;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+body.golden-design .project-metrics > div::before,
+body.golden-design .project-metrics > div::after {
+  content: '';
+  grid-row: 1 / span 2;
+  grid-column: 1;
+}
+body.golden-design .project-metrics > div::before {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.25rem; /* The reference icon blocks are slightly rounded. */
+  background: var(--palette-black);
+}
+/* The four-point sparkle from the site's section motifs (EXP icon shape). */
+body.golden-design .project-metrics > div::after {
+  justify-self: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--palette-yellow);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2C55 39 61 45 98 50C61 55 55 61 50 98C45 61 39 55 2 50C39 45 45 39 50 2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2C55 39 61 45 98 50C61 55 55 61 50 98C45 61 39 55 2 50C39 45 45 39 50 2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body.golden-design .project-metrics dt {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: start;
+  color: var(--palette-black);
+  font-family: var(--menu-font);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  letter-spacing: 0;
+  line-height: 1.05;
+  transform: skewX(-8deg);
+  overflow-wrap: anywhere;
+}
+body.golden-design .project-metrics dd {
+  grid-row: 2;
+  grid-column: 2;
+  margin: 0.25rem 0 0;
+  color: var(--palette-black);
+  font-family: var(--menu-font);
+  font-size: .72rem;
+  letter-spacing: .08em;
+}
+@media (max-width: 480px) {
+  body.golden-design .project-metrics { grid-template-columns: minmax(0, 1fr); }
+}
+/* These notes sit below the television, not in its screen or control panel. */
+body.golden-design .laser-shell > :is(.game-message, .game-implementation-note),
+body.golden-design .imu-axis-controls > .imu-implementation-note {
+  color: var(--palette-olive);
+  -webkit-text-fill-color: currentColor;
+}
+body.golden-design .case-study-hero {
+  display: flex;
+  flex-direction: column;
+  width: min(73.75rem, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) 0 0;
+  gap: 2rem;
+}
+body.golden-design .case-study-hero-copy {
+  order: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+body.golden-design .case-study-summary {
+  max-width: 65ch;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+body.golden-design .case-study-hero-media {
+  order: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+body.golden-design .case-study-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  max-height: 30rem;
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+body.golden-design .case-study-hero-media figcaption {
+  background: transparent;
+  margin-top: 0.75rem;
+  padding: 0;
+  text-align: left;
+  font-size: .875rem;
+}
+body.golden-design .case-study-layout {
+  grid-template-columns: minmax(11.25rem, 15rem) minmax(0, 70ch);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(2.5rem, 6vw, 5rem) 0;
+  margin-bottom: 0;
+}
+body.golden-design .case-study-meta {
+  position: static;
+  border-top: 2px solid var(--palette-olive);
+  padding-top: 1.25rem;
+}
+body.golden-design .case-study-meta div {
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+}
+body.golden-design .case-study-meta dt {
+  font-size: .75rem;
+  letter-spacing: .04em;
+}
+body.golden-design .case-study-meta dd { font-size: .9375rem; }
+body.golden-design .case-study-tools { display: grid; gap: 0.25rem; }
+body.golden-design .case-study-tools li {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+}
+body.golden-design .case-study-prose {
+  max-width: 70ch;
+  font-size: 1rem;
+  line-height: 1.75;
+  letter-spacing: normal;
+}
+body.golden-design .case-study-prose h2 {
+  margin: 3rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--palette-gold);
+}
+body.golden-design .case-study-prose > h2:first-child { margin-top: 0; padding-top: 0; border: 0; }
+body.golden-design .case-study-prose p { margin: 0 0 1.25rem; }
+body.golden-design .case-study-prose strong { color: var(--palette-black); }
+body.golden-design .case-study-prose img {
+  margin: 1rem 0 0;
+  border: 1px solid var(--palette-olive);
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+body.golden-design .case-study-prose .image-caption {
+  margin: -0.5rem 0 1.75rem;
+  text-align: left;
+  font-size: .875rem;
+  font-style: normal;
+}
+body.golden-design .case-study-prose table { font-variant-numeric: tabular-nums; }
+body.golden-design .case-study-prose :is(th, td) {
+  border-color: var(--palette-gold);
+  padding: 0.625rem 0.5rem;
+  overflow-wrap: anywhere;
+}
+body.golden-design .case-study-prose th { color: var(--palette-black); background: var(--palette-gold); }
+/* IMU settings live on the yellow page, outside the untouched black TV. */
+body.golden-design .imu-demo-section > :is(.imu-toolbar, .imu-axis-controls) {
+  color: var(--palette-olive);
+  border-color: var(--palette-gold);
+}
+body.golden-design .imu-demo-section > :is(.imu-toolbar, .imu-axis-controls) :is(span, small, legend, output, button) {
+  color: var(--palette-olive);
+  -webkit-text-fill-color: currentColor;
+}
+body.golden-design .imu-toolbar :is(.imu-mode-control, .imu-planet-control) button:is(.is-active, :hover) {
+  background: var(--palette-gold);
+  color: var(--palette-black);
+}
+body.golden-design .imu-toolbar button.is-active::after { background: var(--palette-black); }
+body.golden-design .imu-toolbar button:focus-visible,
+body.golden-design .imu-axis-control input:focus-visible {
+  outline: 2px solid var(--palette-black);
+  outline-offset: 3px;
+}
+body.golden-design .imu-axis-control input { accent-color: var(--palette-olive); }
+@media (max-width: 899px) {
+  body.golden-design :is(.laser-intro-layout, .laser-notes .two-column-section, .case-study-layout) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  body.golden-design .laser-intro h1 { max-width: 24ch; }
+  body.golden-design .case-study-meta dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.golden-design .case-study-hero h1 {
+    font-family: 'Golden Slim Local', sans-serif;
+    font-size: clamp(1.75rem, 7vw, 3rem);
+  }
+  body.golden-design .case-study-hero-media img { aspect-ratio: 4 / 3; }
+  body.golden-design .imu-toolbar { align-items: start; }
+  body.golden-design .imu-toolbar-groups { display: grid; gap: 0.5rem; overflow: visible; }
+  body.golden-design .imu-toolbar-group { width: auto; min-width: 0; }
+  body.golden-design :is(.imu-mode-control, .imu-planet-control) { flex-wrap: wrap; overflow: visible; gap: 0.25rem; }
+  body.golden-design :is(.imu-mode-control, .imu-planet-control) button { min-width: 0; min-height: 2.75rem; }
+}
+@media (max-width: 380px) {
+  body.golden-design .case-study-meta dl { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* P4G Result-style decoration, injected only by the Golden renderer. */
+body.golden-design .case-study-cropped-title { display: none; }
+@media (min-width: 600px) {
+  body.golden-design .case-study-hero:has(.case-study-cropped-title) {
+    --case-title-crop: .3;
+    --case-title-overlap: .2;
+    --case-hero-gap: 2rem;
+    container-type: inline-size;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    gap: var(--case-hero-gap);
+  }
+  body.golden-design .case-study-cropped-title {
+    /* Measured uppercase advances at 100px in Golden Slim Wide. The small
+       inset allows for glyph overhang; no horizontal crop or fixed minimum. */
+    --case-title-size: min(12rem, calc(98cqi / (var(--case-title-chars) * var(--case-title-advance))));
+    --case-title-weight: 300;
+    --case-title-tracking: -.025em;
+    --case-title-opacity: .85;
+    display: block;
+    order: 2;
+    flex: none;
+    position: relative;
+    width: 100%;
+    height: calc(var(--case-title-size) * (1 - var(--case-title-crop)));
+    margin-block-start: calc(-1 * (var(--case-hero-gap) + var(--case-title-size) * var(--case-title-overlap)));
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    opacity: var(--case-title-opacity);
+  }
+  body.golden-design .case-study-cropped-title::after {
+    content: attr(data-title);
+    display: block;
+    color: var(--palette-olive);
+    font-family: var(--menu-font);
+    font-size: var(--case-title-size);
+    font-weight: var(--case-title-weight);
+    letter-spacing: var(--case-title-tracking);
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  body.golden-design .case-study-hero:has(.case-study-cropped-title) > :is(.case-study-hero-copy, .case-study-hero-media) {
+    position: relative;
+    z-index: 1;
+  }
+  /* Keep the caption above the image, clear of the decorative overlap. */
+  body.golden-design .case-study-hero:has(.case-study-cropped-title) .case-study-hero-media {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+  }
+  body.golden-design .case-study-hero:has(.case-study-cropped-title) figcaption {
+    order: -1;
+    margin: 0;
+  }
+}

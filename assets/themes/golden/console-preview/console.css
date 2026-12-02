@@ -1,0 +1,96 @@
+/* All artwork and its scroll track belong to the standalone preview. */
+body.golden-design.page-console-preview {
+  --shell: #f4edda;
+  --edge: #20252c;
+  background: var(--golden-yellow);
+  color: var(--edge);
+  & .console-runway {
+    padding-top: 70px; padding-inline: clamp(16px, 4vw, 76px);
+    background: radial-gradient(ellipse at 80% 40%, #fff2a5, transparent 58%), var(--golden-yellow);
+  }
+  & .console-spread {
+    max-width: 1380px; min-height: calc(100svh - 76px); align-content: center; margin: auto; padding-block: 36px;
+    display: grid; grid-template-columns: minmax(250px, .74fr) minmax(0, 1.4fr);
+    align-items: center; gap: clamp(24px, 5vw, 86px);
+    position: sticky; top: var(--pin, 0px);
+  }
+  & .disc-library h1, & .disc-caption h2 {
+    margin: 0; font-family: 'Golden Slim Local', Impact, sans-serif;
+    font-weight: 700; font-style: italic; letter-spacing: -.035em; line-height: .94;
+    color: var(--edge); text-transform: uppercase;
+  }
+  & .disc-library h1 { font-size: clamp(58px, 7vw, 112px); margin-bottom: .22em; }
+  & .disc-library h1 span { color: #ca3a25; }
+  & .disc-titles { border-block-end: 2px solid; }
+  & .disc-title {
+    display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px;
+    min-height: 60px; padding: 8px 6px; border-block-start: 2px solid;
+    font: 700 clamp(13px, 1.1vw, 19px)/1.12 Arial,sans-serif; color: inherit; text-decoration: none;
+  }
+  & .disc-title img { width: 44px; height: 36px; object-fit: cover; border: 2px solid var(--edge); background: white; }
+  & .disc-title:hover, & .disc-title:focus-visible { background: var(--edge); color: white; }
+  & .disc-feature { min-width: 0; }
+  & .disc-scene {
+    position: relative; aspect-ratio: 1.65; overflow: hidden; isolation: isolate;
+    border: 3px solid var(--edge); border-radius: 5px;
+    background: radial-gradient(ellipse at 52% 70%, #416279, transparent 68%),
+      repeating-linear-gradient(-35deg, transparent 0 20px, #ffffff05 21px 22px), #182937;
+    box-shadow: 5px 5px var(--edge);
+  }
+  & .disc-tv {
+    position: absolute; left: 28%; top: 6%; width: 44%; height: 47%; display: flex; gap: 5%;
+    padding: 2%; background: var(--shell); border: 3px solid var(--edge); border-radius: 8% / 10%;
+    box-shadow: 4px 6px #10171d; transform-origin: bottom;
+  }
+  & .disc-glass { width: 83%; border: 3px solid #111; background: #070d12; overflow: hidden; border-radius: 7%; }
+  & .disc-glass video { width: 100%; height: 100%; object-fit: contain; display: block; }
+  & .disc-speaker { flex: 1; background: repeating-linear-gradient(0deg, transparent 0 4px, var(--edge) 5px 7px); align-self: center; height: 52%; }
+  & .disc-machine {
+    position: absolute; left: 15%; top: 55%; width: 70%; height: 18%;
+    border-radius: 9% 9% 4% 4% / 40% 40% 20% 20%;
+    border: 3px solid var(--edge); background: linear-gradient(170deg, #fffaf1 5%, #c8c1b1 54%, #827e79 55%, #cdc4b7 58%);
+    box-shadow: 3px 6px #10171d; transform-origin: center 80%;
+  }
+  & .disc-machine i { position: absolute; bottom: 14%; right: 5%; width: 4%; height: 8%; background: #c9f65a; box-shadow: 0 0 6px #c9f65a; }
+  & .disc-drive { position: absolute; inset: 66% 0 0; overflow: visible; }
+  & .disc-carriage { position: relative; width: 100%; height: 100%; transform-origin: center top; }
+  & .disc-tray { position: absolute; inset: 0 23% 6%; background: linear-gradient(#383b40,#585c61 78%,#2a2f33 81%); clip-path: polygon(14% 0,86% 0,100% 85%,96% 100%,4% 100%,0 85%); }
+  & .disc-flight { position: absolute; width: 39%; aspect-ratio: 1; left: 30.5%; top: 39%; translate: 0 -50%; }
+  & .disc-tilt, & .disc-media { width: 100%; height: 100%; }
+  & .disc-tilt { transform: scaleY(.39); }
+  & .disc-media {
+    position: relative; border-radius: 50%; border: 2px solid #e6edf0;
+    background: radial-gradient(circle, transparent 0 15%, #171e2a 15.5% 17%, transparent 17.5% 64%, #eee8 65% 66%, transparent 67%),
+      conic-gradient(from 18deg, #a3b8da, #f7f6dc 12%, #77e0f0 23%, #e0a2e1 35%, #c9d6ac 46%, #faf4d0 52%, #6d92ac 62%, #f2f8ed 78%, #df9cd2 88%, #a3b8da);
+    mask: radial-gradient(circle, transparent 0 7%, black 7.7%);
+  }
+  & .disc-media span { position: absolute; top: 21%; left: 25%; font: italic 900 clamp(16px,2.4vw,40px)/.76 Impact,sans-serif; color: #202631; text-transform: uppercase; transform: rotate(-14deg); }
+  & .disc-slot { position: absolute; left: 29%; top: 64%; width: 42%; height: 2.5%; border-radius: 30%; background: #161a1d; }
+  & .disc-caption { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 24px; }
+  & .disc-caption h2 { font-size: clamp(35px,4.2vw,76px); }
+  & .disc-caption p, & .disc-hint { margin: 6px 0 0; font: 600 14px/1.3 Arial,sans-serif; }
+  & .disc-hint { margin-top: 16px; }
+  & .disc-start span { color: inherit; }
+  & .disc-start { white-space: nowrap; flex-shrink: 0; background: var(--edge); color: white; padding: 12px 20px; font: italic 800 20px/1 Arial,sans-serif; text-decoration: none; box-shadow: 3px 3px #bd3926; }
+  & .disc-start:active { translate: 2px 2px; box-shadow: none; }
+  & .disc-start:focus-visible { outline: 3px solid #c73c29; outline-offset: 4px; }
+  & .disc-run-active::after { content: ""; display: block; height: 68svh; }
+  & .disc-ready .disc-media { animation: disc-rotate 8s linear infinite; }
+  & .disc-loading .disc-drive { overflow: hidden; }
+  & .disc-loading .disc-carriage { transform: translateY(-102%) scaleX(.81); transition: transform 560ms cubic-bezier(.35,.02,.26,1); }
+}
+@keyframes disc-rotate { to { transform: rotate(360deg); } }
+@media (max-width: 720px) {
+  body.golden-design.page-console-preview {
+    & .console-spread { grid-template-columns: 1fr; gap: 18px; padding-block: 16px; }
+    & .disc-library h1 { font-size: 46px; }
+    & .disc-titles { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+    & .disc-title { grid-template-columns: 1fr auto; min-height: 44px; gap: 2px; font-size: 12px; }
+    & .disc-title img { display: none; }
+    & .disc-caption { padding-top: 14px; }
+    & .disc-start { padding: 12px 16px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.golden-design.page-console-preview .disc-media { animation: none; }
+}

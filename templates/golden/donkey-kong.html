@@ -1,0 +1,137 @@
+<section class="page-section dk-study" aria-labelledby="dk-study-title">
+  <svg class="dk-girder-divider" height="164" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="dk-platform" width="24" height="12" patternUnits="userSpaceOnUse">
+        <path d="M0 11L12 1l12 10" fill="none" stroke="var(--dk-girder)" stroke-width="3"/>
+        <path d="M0 0h24v3H0zM0 9h24v3H0z" fill="var(--dk-girder)"/>
+      </pattern>
+      <pattern id="dk-article-truss" href="#dk-platform" patternTransform="scale(.666667)"/>
+      <rect id="dk-span" width="20%" height="12" fill="url(#dk-platform)"/>
+      <rect id="dk-landing" x="-18" width="18" height="12" fill="url(#dk-platform)"/>
+      <g id="dk-lower-tier">
+        <use href="#dk-span" y="134"/>
+        <use href="#dk-span" x="20%" y="131"/>
+        <use href="#dk-landing" x="40%" y="117"/><use href="#dk-span" x="40%" y="117"/>
+        <use href="#dk-span" x="60%" y="113"/>
+        <use href="#dk-landing" x="80%" y="98"/><use href="#dk-span" x="80%" y="98"/>
+      </g>
+      <pattern id="dk-rungs" width="14" height="7" patternUnits="userSpaceOnUse">
+        <path fill="var(--dk-ladder)" d="M0 0h3v7H0zM11 0h3v7h-3zM3 3h8v2H3z"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="var(--dk-dark-bg)"/>
+    <!-- Both girders paint over the ends of the connecting ladders. -->
+    <g fill="url(#dk-rungs)">
+      <svg x="5%" y="11" width="14" height="124"><rect width="100%" height="100%"/></svg>
+      <svg class="dk-interior-ladder" x="28%" y="11" width="14" height="121"><rect width="100%" height="100%"/></svg>
+      <svg class="dk-interior-ladder" x="42%" y="11" width="14" height="107"><rect width="100%" height="100%"/></svg>
+      <svg x="94%" y="11" width="14" height="88"><rect width="100%" height="100%"/></svg>
+    </g>
+    <g>
+      <g class="dk-deck-props">
+        <g class="dk-rolling-barrel">
+          <image href="/assets/images/projects/donkey-kong/donkey-kong-barrel.png" x="-12" y="-24" width="24" height="24"/>
+        </g>
+        <g class="dk-rolling-barrel">
+          <image href="/assets/images/projects/donkey-kong/donkey-kong-barrel.png" x="-12" y="-24" width="24" height="24"/>
+        </g>
+        <image href="/assets/images/projects/donkey-kong/donkey-kong-oil.png" x="1.5%" y="100" width="24" height="34"/>
+      </g>
+      <g class="dk-runner">
+        <svg x="-16" y="-32" width="32" height="32" viewBox="0 0 16 16" overflow="hidden">
+          <g class="dk-run-frames">
+            <image href="/assets/images/projects/donkey-kong/donkey-kong-mario-step.png" width="16" height="16"/>
+            <image href="/assets/images/projects/donkey-kong/donkey-kong-mario.png" y="16" width="16" height="16"/>
+          </g>
+        </svg>
+      </g>
+      <use href="#dk-lower-tier"/>
+    </g>
+    <rect width="100%" height="12" fill="url(#dk-platform)"/>
+  </svg>
+  <script type="module" src="/assets/themes/golden/donkey-kong-runner.js"></script>
+  <div class="content-shell dk-study-layout">
+    <header>
+      <h2 id="dk-study-title"><span class="dk-title-line">Behind</span> <span class="dk-title-line">the</span> <span class="dk-title-line">game</span></h2>
+    </header>
+    <div class="dk-reading">
+      <dl class="dk-specs">
+        <div><dt>Resolution</dt><dd>320 × 240</dd></div>
+        <div><dt>Frame rate</dt><dd>60 FPS</dd></div>
+        <div><dt>Palette</dt><dd>3-bit RGB</dd></div>
+        <div><dt>Board</dt><dd>DE1-SoC</dd></div>
+      </dl>
+      <div class="dk-modules">
+        <section>
+          <svg class="dk-article-girder" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#dk-article-truss)"/></svg>
+          <h3>System architecture</h3>
+          <p>The keyboard sets direction and the 50 MHz clock advances the logic. The position controller checks the same map pixels that the VGA circuit draws.</p>
+          <svg class="dk-flow" viewBox="0 0 360 236" role="img" aria-labelledby="dk-flow-title">
+            <title id="dk-flow-title">PS/2 keyboard and board clock drive the position FSM. Collision feedback uses the pixel map. Sprite and map ROM supply the VGA compositor.</title>
+            <defs><marker id="dk-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+            <g class="dk-wires" marker-end="url(#dk-arrow)">
+              <path d="M87 45v23"/><path d="M270 45v11H103v12"/>
+              <path d="M168 88h28" marker-start="url(#dk-arrow)"/>
+              <path d="M275 108v23"/><path d="M87 108v43h104"/><path d="M275 171v24"/>
+            </g>
+            <g class="dk-nodes">
+              <rect x="6" y="5" width="159" height="40"/><rect x="199" y="5" width="155" height="40"/>
+              <rect x="6" y="69" width="159" height="39"/><rect x="199" y="69" width="155" height="39"/>
+              <rect x="193" y="132" width="161" height="39"/><rect x="6" y="196" width="348" height="35"/>
+            </g>
+            <g class="dk-labels">
+              <text x="86" y="22">PS/2 keyboard<tspan x="86" dy="16">A / W / D</tspan></text>
+              <text x="276" y="22">DE1-SoC clock<tspan x="276" dy="16">50 MHz</tspan></text>
+              <text x="86" y="93">Input &amp; position FSM</text><text x="276" y="93">Pixel-based collision</text>
+              <text x="274" y="149">Sprite &amp; map ROM<tspan x="274" dy="15">(.mif)</tspan></text>
+              <text x="180" y="218">VGA compositor · 320 × 240 @ 60 Hz</text>
+            </g>
+          </svg>
+        </section>
+        <section>
+          <svg class="dk-article-girder" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#dk-article-truss)"/></svg>
+          <h3>From pixel art to the screen</h3>
+          <div class="dk-pair">
+            <figure><img src="/assets/images/projects/donkey-kong/mario.png" alt="Mario’s running pose on a green field"><figcaption>Mario · 16 × 16 sprite</figcaption></figure>
+            <figure><img src="/assets/images/projects/donkey-kong/kong.png" alt="Donkey Kong on the upper magenta girder"><figcaption>Donkey Kong · level map crop</figcaption></figure>
+          </div>
+          <p>Three RGB bits encode eight colors. Each pixel starts with the background. Mario has first priority, followed by the two barrels. If the selected sprite pixel is green (<code>3'b010</code>), the compositor keeps the background.</p>
+          <pre aria-label="Verilog color priority"><code><b>always</b> @(posedge CLOCK_50) <b>begin</b>
+    VGA_COLOR &lt;= background_color; <i>// Default to background</i>
+    <b>if</b> (mario_active) <b>begin</b>
+      <b>if</b> (mario_color != 3'b010)   <i>// Skip green for transparency</i>
+        VGA_COLOR &lt;= mario_color;
+    <b>end else if</b> (barrel_active) <b>begin</b>
+      <b>if</b> (barrel_color != 3'b010)
+        VGA_COLOR &lt;= barrel_color;
+    <b>end else if</b> (barrel_active2) <b>begin</b>
+      <b>if</b> (barrel_color2 != 3'b010)
+        VGA_COLOR &lt;= barrel_color2;
+    <b>end</b>
+  <b>end</b></code></pre>
+        </section>
+        <section>
+          <svg class="dk-article-girder" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#dk-article-truss)"/></svg>
+          <h3>Engineering challenges &amp; hardware fixes</h3>
+          <div class="dk-fixes">
+            <article><h4>Sprite line-wrap distortion</h4><p>Mario’s rows wrapped early. Fixing the sprite at 16 × 16 and advancing the row address every 16 pixels restored the running pose.</p></article>
+            <article><h4>Ramp &amp; platform clipping</h4><p>Mario clipped through sloped girders. Sampling magenta pixels directly above and below him made collision follow the drawn platform.</p></article>
+            <article><h4>Sticky movement on release</h4><p>Mario kept walking after key-up. The PS/2 break code <code>8'hF0</code> sets <code>key_released</code> so the controller clears direction on release. Verified in ModelSim.</p></article>
+          </div>
+        </section>
+        <section>
+          <svg class="dk-article-girder" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#dk-article-truss)"/></svg>
+          <h3>Real hardware verification</h3>
+          <div class="dk-pair">
+            <!-- TODO: replace with asset path /assets/images/projects/donkey-kong/de1-soc-vga.jpg -->
+            <div class="dk-placeholder">DE1-SoC VGA monitor photo</div>
+            <!-- TODO: replace with asset path /assets/images/projects/donkey-kong/modelsim-key-release.png -->
+            <div class="dk-placeholder">ModelSim key-release waveform</div>
+          </div>
+          <p>The original game runs entirely in Verilog on a DE1-SoC FPGA. The playable CRT above is a JavaScript port that reproduces the 320 × 240 pixel map and 60 Hz timing for browser play.</p>
+          <small>Source code is private under U of T course policy because it includes instructor-provided code.</small>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>

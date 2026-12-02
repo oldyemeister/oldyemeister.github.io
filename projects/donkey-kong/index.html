@@ -52,7 +52,7 @@ content_key: donkey_kong
     <div class="game-board-wrap" data-game-wrap>
       <p class="sr-only" id="dk-keyboard-controls">{{ game.keyboard_controls }}</p>
       <canvas class="game-board" width="320" height="240" tabindex="0" data-donkey-kong-canvas aria-label="Playable FPGA platform game recreation" aria-describedby="dk-keyboard-controls"></canvas>
-      <div class="game-pause-overlay persona-game-start" data-dk-pause-overlay hidden>
+      <div class="game-pause-overlay golden-game-start" data-dk-pause-overlay hidden>
         <div class="game-start-prompt">
           <button class="game-start-button" type="button" data-dk-resume aria-label="{{ game.resume_label }}"><span aria-hidden="true">▶</span><span data-start-label>Resume</span></button>
         </div>
@@ -100,10 +100,38 @@ content_key: donkey_kong
   <div class="content-shell two-column-section">
     <div><h2>{{ game.notes_heading }}</h2></div>
     <div class="section-body">
-      <p>{{ game.overview }}</p>
-      <p>{{ game.results }}</p>
-      <h3>How to play</h3>
-      <p>{{ game.instructions }}</p>
+      <p>The FPGA uses the same pixel map for two jobs: the VGA circuit reads it to draw the 320 &times; 240 level, and the movement logic reads it to decide whether Mario has solid ground under his feet. {{ game.results }}</p>
+
+      <h3>From pixel art to the screen</h3>
+      <table class="dk-sprite-table">
+        <thead>
+          <tr>
+            <th>Mario&rsquo;s running pose</th>
+            <th>Donkey Kong on the top platform</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><img src="{{ '/assets/images/projects/donkey-kong/mario.png' | relative_url }}" alt="Mario's hand-drawn running sprite on a green background"></td>
+            <td><img src="{{ '/assets/images/projects/donkey-kong/kong.png' | relative_url }}" alt="Donkey Kong standing on a magenta platform"></td>
+          </tr>
+          <tr>
+            <td>Enlarged from the original 16 &times; 16 bitmap.</td>
+            <td>Cropped from the original level map.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Mario moves, so the FPGA stores his sprite separately from the background. The sprite memory holds three bits per pixel, one each for red, green, and blue, giving the artwork a palette of eight colors. As the circuit draws the 320 &times; 240 frame, it starts with the background color at each position. Inside Mario&rsquo;s 16 &times; 16 area, it looks up the corresponding sprite pixel. Green tells the circuit to keep the background color, so the platform shows through the gaps around his arms and shoes. Donkey Kong stays on the top platform, so his artwork is part of the map itself.</p>
+
+      <h3>What happens when Mario jumps?</h3>
+      <p>On the FPGA, a PS/2 keyboard sends a scan code when the player presses a key. The circuit remembers the active key and updates Mario&rsquo;s position on a slower movement tick: A and D move him left and right, and W starts a jump (this web version also maps &larr;/&rarr; and &uarr;). At takeoff, the circuit records his starting height and direction. Mario rises one pixel per tick until he has climbed about 30 pixels or hits a platform overhead, then begins to descend. If he takes off moving sideways, he keeps that direction in the air and can clear an approaching barrel.</p>
+      <p>Magenta pixels mark solid platforms. The circuit checks beneath Mario and near his lower corners. When he loses support, he falls. When he is standing and a lower corner meets a rising slope, the circuit nudges him up one pixel. The shape of the drawn platform determines how he walks along it.</p>
+
+      <h3>Barrels, collisions, and the goal</h3>
+      <p>Each of the two barrels has its own position registers. A barrel falls when it loses support. Once it lands, its height determines whether it rolls left or right, sending it back and forth as it works its way down the level. When the first barrel reaches a designated spot, the second starts from the top.</p>
+      <p>To detect a hit, the circuit checks whether any of Mario&rsquo;s four corners or his center falls inside a barrel&rsquo;s hitbox. A hit sends Mario back to the lower-left corner and resets both barrels. Reaching the goal near the top brings the victory graphic into view.</p>
+
+      <p><strong>Source files.</strong> In the course project, <code>drawmario.v</code> contains the keyboard, movement, collision, and drawing logic. The Mario image comes from <code>mariorunninggreen.bmp</code> (initialized via <code>mariorunninggreen.mif</code>), and the Donkey Kong level comes from <code>map320magenta.mif</code>.</p>
       {% if game.source_note %}<p class="project-source-note">{{ game.source_note }}</p>{% endif %}
     </div>
   </div>

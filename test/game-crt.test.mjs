@@ -147,16 +147,16 @@ test('an early module waits for the TV builders before mounting', () => {
 });
 
 test('overlay is pointer-transparent, off means fully hidden, and results stay above it', () => {
-  const css = readFileSync(new URL('../assets/themes/persona/tv-frame.css', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../assets/themes/golden/tv-frame.css', import.meta.url), 'utf8');
   assert.match(css, /\.game-crt-overlay\s*\{[^}]*pointer-events: none/);
   assert.match(css, /\.game-crt-overlay\[hidden\]\s*\{ display: none;/);
-  assert.match(css, /body\.persona-tv-screen \.game-overlay\s*\{ z-index: 10;/);
+  assert.match(css, /body\.golden-tv-screen \.game-overlay\s*\{ z-index: 10;/);
 });
 
-test('every Persona footer owns the HUD clearance instead of exposing yellow body padding', () => {
-  const css = readFileSync(new URL('../assets/themes/persona/style.css', import.meta.url), 'utf8');
-  assert.match(css, /\.persona-design\s*\{\s*padding-bottom: 0;/);
-  assert.match(css, /\.persona-design \.site-footer\s*\{\s*padding-bottom: calc\(1\.875rem \+ var\(--hud-height\)\);/);
+test('every Golden footer owns the HUD clearance instead of exposing yellow body padding', () => {
+  const css = readFileSync(new URL('../assets/themes/golden/style.css', import.meta.url), 'utf8');
+  assert.match(css, /\.golden-design\s*\{\s*padding-bottom: 0;/);
+  assert.match(css, /\.golden-design \.site-footer\s*\{\s*padding-bottom: calc\(1\.875rem \+ var\(--hud-height\)\);/);
 });
 
 test('default game CRT is lighter while inheriting the unchanged sweep', () => {

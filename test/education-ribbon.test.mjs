@@ -45,7 +45,7 @@ test('ribbon tip advances and thickens monotonically with progress', () => {
 
 test('ribbon shapes match the Education mask artwork', () => {
   for (const [name, file] of [['desktop', 'education-mask-desktop.svg'], ['mobile', 'education-mask-mobile.svg']]) {
-    const svg = readFileSync(new URL(`../assets/themes/persona/images/revival/${file}`, import.meta.url), 'utf8');
+    const svg = readFileSync(new URL(`../assets/themes/golden/images/revival/${file}`, import.meta.url), 'utf8');
     const shape = EDUCATION_RIBBON_SHAPES[name];
     const [[x0, y0], c1, c2, end] = shape.lower;
     assert.ok(svg.includes(`M${x0} ${y0}C${c1.join(' ')} ${c2.join(' ')} ${end.join(' ')}`), `${name} lower edge`);

@@ -1,0 +1,146 @@
+/* Reversible visual layer. Remove this and tokens.css from render.mjs to roll back.
+   Existing markup, column layouts, content order, game logic and fonts are retained.
+   Keyboard HUD (.golden-hud) styling lives in key-instructions.css and is not
+   targeted here. */
+
+/* Keep the project introduction readable on the yellow field. */
+body.golden-design #projects .section-header > p {
+  color: var(--palette-black);
+}
+
+/* Footer copy sits on the same olive foundation as the rest of the interface. */
+body.golden-design .site-footer {
+  background: var(--palette-olive);
+  color: var(--palette-white);
+}
+body.golden-design .site-footer p { color: var(--palette-white); }
+
+/* 2. Projects buttons only: the hard shadow contracts into the button. */
+body.golden-design #projects :is(.project-demo-link, button, [role='button']) {
+  border-radius: 1.375rem;
+  border-color: var(--palette-black);
+  background: var(--palette-black);
+  color: var(--palette-yellow);
+  box-shadow: 0.5rem 0.3125rem 0 0 var(--palette-yellow);
+  transform: none;
+  transition: background-color 650ms cubic-bezier(.34, 1.56, .64, 1),
+    border-color 650ms cubic-bezier(.34, 1.56, .64, 1),
+    color 650ms cubic-bezier(.34, 1.56, .64, 1),
+    box-shadow 650ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* The JY badge's outer hover ring, adapted to the existing project palette. */
+body.golden-design #projects .project-demo-link {
+  position: relative;
+  isolation: isolate;
+}
+body.golden-design #projects .project-demo-link::before {
+  content: '';
+  position: absolute;
+  inset: -0.375rem;
+  border: 2px solid var(--palette-black);
+  border-radius: 1.75rem;
+  opacity: 0;
+  transform: scale(.94);
+  pointer-events: none;
+  transition: opacity 240ms ease-out,
+    transform 360ms cubic-bezier(.34, 1.56, .64, 1);
+}
+body.golden-design #projects .project-demo-link:is(:hover, :focus-visible)::before {
+  opacity: .7;
+  transform: scale(1);
+}
+
+/* Project image windows: keep their olive treatment, with a slightly shorter
+   yellow drop so it does not peek around the rounded corners. */
+body.golden-design #projects .project-media {
+  box-shadow: 0.5rem 0.3125rem 0 var(--palette-yellow);
+}
+body.golden-design #projects :is(.project-demo-link, button, [role='button']) * { color: inherit; }
+body.golden-design #projects :is(.project-demo-link, button, [role='button']):is(:hover, :focus-visible):not(:disabled, [aria-disabled='true']) {
+  background: var(--palette-yellow);
+  border-color: var(--palette-yellow);
+  color: var(--palette-black);
+  box-shadow: 0 0 0 -2em color-mix(in srgb, var(--palette-yellow) 0%, transparent);
+}
+body.golden-design #projects :is(button:disabled, [aria-disabled='true']) {
+  background: var(--palette-muted);
+  border-color: var(--palette-muted);
+  color: var(--on-panel);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.golden-design #projects :is(.project-demo-link, button, [role='button']) { transition: none; }
+  body.golden-design #projects .project-demo-link::before { transition: none; }
+}
+
+/* Text directly on the electric-yellow field uses the existing black token.
+   Stop at panels and overlays, which supply their own surface/text pairing. */
+@scope (body.golden-design) to (
+  .site-header, .site-footer, .golden-hud, .ribbon-navigation,
+  .hero-section > .content-shell,
+  .page-section:not(#experience) > .content-shell,
+  .laser-intro > .content-shell, .case-study-hero, .case-study-layout,
+  .laser-shell, .imu-demo-section
+) {
+  /* Still !important: section stylesheets set these colours with !important. */
+  :scope :is(h1, h2, h3, h4, p, li, dt, dd, span, small, strong, em, time, label) {
+    color: var(--palette-black) !important;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* Yellow controls must also keep nested text black in interactive states.
+   Still !important: it must beat the rule above in hover/focus states. */
+body.golden-design :is(.skip-link, .text-link-primary, .game-start-button),
+body.golden-design :is(.skip-link, .text-link-primary, .game-start-button) :is(span, strong, small),
+body.golden-design #projects :is(.project-demo-link, button, [role='button']):is(:hover, :focus-visible):not(:disabled, [aria-disabled='true']),
+body.golden-design #projects :is(.project-demo-link, button, [role='button']):is(:hover, :focus-visible):not(:disabled, [aria-disabled='true']) :is(span, strong, small) {
+  color: var(--palette-black) !important;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Requested exception for the hero contact action, including its arrow.
+   Still !important: it must beat the !important black text rule above. */
+body.golden-design .hero-links .text-link-primary,
+body.golden-design .hero-links .text-link-primary * {
+  color: var(--palette-yellow) !important;
+  -webkit-text-fill-color: var(--palette-yellow);
+}
+
+/* Black project copy on the RF/PCB and autonomous car detail pages only. */
+body.golden-design:is(.page-rf-receiver, .page-aps380) .case-study,
+body.golden-design:is(.page-rf-receiver, .page-aps380) .case-study :is(h1, h2, h3, h4, p, a, li, dt, dd, figcaption, span, strong, em, code, th, td) {
+  color: var(--palette-black);
+  -webkit-text-fill-color: var(--palette-black);
+}
+
+/* Reference-study refinements (docs/design-reference.md): square chrome and
+   slanted chip fills. */
+body.golden-design :is(.tag-list li, .technology-list li, .case-study-tools li,
+  .achievement-badge, .collaborator-icon, .arrow-link, .source-link,
+  .case-study-source, .contact-secondary-links a),
+body.golden-design .site-navigation a::after {
+  border-radius: var(--ref-radius);
+}
+
+/* Only homepage project technology labels use capsules. index.html renders
+   plain-text <li> values, and content.yml contains no chip links. */
+body.golden-design #projects .technology-list li {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  font-family: var(--menu-font);
+  text-transform: uppercase;
+  padding: var(--ref-tag-padding-block) var(--ref-tag-padding-inline);
+  border-bottom-style: none;
+}
+body.golden-design #projects .technology-list li::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: skewX(var(--ref-skew));
+  background: var(--secondary);
+  z-index: -1;
+  pointer-events: none;
+}

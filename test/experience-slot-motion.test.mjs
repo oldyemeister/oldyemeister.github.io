@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
-const source = readFileSync(new URL('../assets/themes/persona/experience-save-menu.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../assets/themes/golden/experience-save-menu.js', import.meta.url), 'utf8');
 function setup(reduced = false) {
   const animations = [], media = { matches: reduced, addEventListener(_, fn) { this.change = fn; } }, events = {};
   const element = () => ({ attrs: {}, dataset: {}, events: {}, offsetTop: 0, offsetHeight: 220, offsetWidth: 80,
@@ -28,32 +28,33 @@ function setup(reduced = false) {
     row.sphere = sphere; row.number = number;
     return row;
   };
-  const options = Array.from({ length: 5 }, row), fillers = [row(), row()], rows = [fillers[0], ...options, fillers[1]];
+  const options = Array.from({ length: 5 }, row), filler = row(), rows = [filler, ...options];
   const list = element(), menu = element(), up = element(), down = element();
   list.offsetHeight = 660;
-  list.querySelectorAll = selector => selector.includes('filler') ? fillers : options;
+  list.querySelectorAll = () => options;
+  list.querySelector = () => filler;
   menu.querySelector = selector => selector.includes('listbox') ? list : selector.includes('-up') ? up : down;
   runInNewContext(source, { document: { querySelector: () => menu, createElement: element, addEventListener() {} },
     window: { innerHeight: 900, addEventListener(key, fn) { events[key] = fn; } }, matchMedia: () => media });
   const key = key => list.events.keydown({ key, preventDefault() {} });
   const finish = async () => { animations.forEach(a => { if (!a.cancelled) a.finish(); }); await new Promise(setImmediate); };
-  return { menu, list, rows, options, fillers, up, down, media, events, animations, key, finish };
+  return { menu, list, rows, options, filler, up, down, media, events, animations, key, finish };
 }
 
-test('Persona slot motion has a separate decorative band and one accessible selection', () => {
+test('Golden slot motion has a separate decorative band and one accessible selection', () => {
   const s = setup();
   assert.equal(s.menu.band.className, 'experience-save-band');
   assert.equal(s.menu.band.attrs['aria-hidden'], 'true');
   assert.equal(s.options.filter(r => r.attrs['aria-selected'] === 'true').length, 1);
   assert.equal(s.list.attrs['aria-activedescendant'], s.options[0].id);
   assert.equal(s.up.disabled, true);
-  assert.deepEqual(s.rows.filter(r => !r.hidden), [s.fillers[0], s.options[0], s.options[1]]);
+  assert.deepEqual(s.rows.filter(r => !r.hidden), [s.filler, s.options[0], s.options[1]]);
 });
 
 test('a slot shift moves entire rows, retains an inaccessible outgoing row, then cleans it up', async () => {
   const s = setup();
   s.key('ArrowDown');
-  const outgoing = s.fillers[0];
+  const outgoing = s.filler;
   assert.equal(outgoing.hidden, false);
   assert.equal(outgoing.inert, true);
   assert.equal(outgoing.attrs['aria-hidden'], 'true');
@@ -105,7 +106,7 @@ test('click, controls, Home/End and endpoint repeats preserve bounded selection'
   s.key('End'); s.key('ArrowDown');
   assert.equal(s.down.disabled, true);
   await s.finish();
-  assert.deepEqual(s.rows.filter(r => !r.hidden), [s.options[3], s.options[4], s.fillers[1]]);
+  assert.deepEqual(s.rows.filter(r => !r.hidden), s.options.slice(-3));
   s.key('Home'); s.key('ArrowUp');
   assert.equal(s.up.disabled, true);
   assert.equal(s.list.attrs['aria-activedescendant'], s.options[0].id);

@@ -87,7 +87,7 @@ export function educationRibbonPath(width, height, progress, shape = EDUCATION_R
 
 // Browser wiring: damped so wheel steps glide instead of snapping.
 if (typeof document !== 'undefined') (() => {
-  const section = document.querySelector('body.persona-design.page-home #education');
+  const section = document.querySelector('body.golden-design.page-home #education');
   const sky = section?.querySelector('.education-sky-window');
   if (!sky || !CSS.supports?.('clip-path', 'path("M0 0H1V1Z")')) return;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

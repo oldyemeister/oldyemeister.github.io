@@ -3,11 +3,8 @@
   if (!menu) return;
   const list = menu.querySelector('[role="listbox"]');
   const options = [...list.querySelectorAll('[role="option"]')];
-  // Decorative "to be continued" rows pad both ends, so the selected role can
-  // always sit in the middle of the three visible rows.
-  const fillers = [...list.querySelectorAll('[data-experience-filler]')];
-  const padded = fillers.length === 2;
-  const rows = padded ? [fillers[0], ...options, fillers[1]] : options;
+  const filler = list.querySelector('[data-experience-filler]');
+  const rows = filler ? [filler, ...options] : options;
   const up = menu.querySelector('[data-experience-up]');
   const down = menu.querySelector('[data-experience-down]');
   if (!options.length) return;
@@ -33,10 +30,7 @@
     option.querySelector('.experience-save-number').textContent = String(index + 1);
     option.addEventListener('click', () => select(index, true));
   });
-  if (padded) {
-    fillers[0].querySelector('.experience-save-number').textContent = '0';
-    fillers[1].querySelector('.experience-save-number').textContent = String(options.length + 1);
-  }
+  if (filler) filler.querySelector('.experience-save-number').textContent = '0';
   function positionControls() {
     const row = options[selected];
     menu.style.setProperty('--selected-row-top', `${row.offsetTop}px`);
@@ -65,8 +59,7 @@
       [row, row.querySelector('.experience-save-copy').getBoundingClientRect().top - listTop]) : []);
     cancelShifts();
     selected = next;
-    // `first` indexes rows; with fillers the selection is always the middle row.
-    first = padded ? selected : Math.max(0, Math.min(Math.max(0, options.length - 3), selected - 1));
+    first = Math.max(0, Math.min(rows.length - 3, selected + (filler ? 0 : -1)));
     rows.forEach((row, i) => {
       row.hidden = i < first || i >= first + 3;
       row.dataset.position = ['first', 'middle', 'last'][i - first] || 'last';

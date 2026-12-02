@@ -1,0 +1,48 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="/assets/themes/golden/section-backgrounds.css">
+<link rel="stylesheet" href="/assets/themes/golden/project-cards.css">
+<link rel="stylesheet" href="/assets/themes/golden/project-prototypes.css">
+<section id="projects" class="page-section arcade-projects" aria-labelledby="arcade-heading">
+  <div class="content-shell">
+    <h1 id="arcade-heading">{{ site.data.content.projects_section.heading }}</h1>
+    <div class="arcade-board">
+      <div class="arcade-grid">
+        {% for project in site.data.content.projects %}
+        <article class="arcade-card" id="stage-{{ project.placeholder_index }}">
+          <div class="arcade-marquee">
+          <span class="arcade-file">FILE {{ project.placeholder_index }}</span>
+          <h2>{{ project.title | escape }}</h2>
+          </div>
+          <div class="arcade-media">
+            <a href="{{ project.live_url }}" aria-label="{{ project.live_label | escape }}">
+              {% if project.image.video %}<video data-project-preview src="{{ project.image.video }}" poster="{{ project.image.poster }}" aria-label="{{ project.image.alt | escape }}" muted loop playsinline preload="none"></video>{% endif %}
+              {% if project.image.path %}<img src="{{ project.image.path }}" alt="{{ project.image.alt | escape }}"{% if project.image.logo %} class="arcade-logo"{% endif %}>{% endif %}
+            </a>
+            {% if project.playable %}<span class="project-playable-badge" data-play-url="{{ project.live_url }}" data-play-label="Play {{ project.title | escape }}">Play</span>{% endif %}
+          </div>
+          <div class="arcade-actions">
+              <a class="arcade-play" href="{{ project.live_url }}" aria-label="{{ project.live_label | escape }}">Play →</a>
+              {% if project.repository_url %}<a class="arcade-source" href="{{ project.repository_url }}" target="_blank" rel="noopener noreferrer" aria-label="Source for {{ project.title | escape }}">SOURCE ↗</a>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% if page.stage_select %}
+      <div class="arcade-roster" aria-label="Select a project" role="group" hidden>
+        {% for project in site.data.content.projects %}
+        <div class="arcade-slot">
+          <button type="button" aria-controls="stage-{{ project.placeholder_index }}" aria-pressed="false">
+            <small>STAGE {{ project.placeholder_index }}</small><strong>{{ project.title | escape }}</strong>
+          </button>
+          <a href="{{ project.live_url }}" aria-label="{{ project.live_label | escape }}">↗</a>
+        </div>
+        {% endfor %}
+      </div>
+      <script src="/assets/themes/golden/project-stage-select.js" defer></script>
+      {% endif %}
+    </div>
+  </div>
+</section>
+<script src="/assets/js/project-previews.js" defer></script>

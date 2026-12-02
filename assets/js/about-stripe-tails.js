@@ -85,10 +85,10 @@ export function stripeTailPath(stripes, scale = 1, {
 
 // Browser wiring.
 export const firstStripePaint = typeof document !== 'undefined' && (() => {
-  const about = document.querySelector('body.persona-design.page-home #about');
+  const about = document.querySelector('body.golden-design.page-home #about');
   const artwork = about?.querySelector('.about-sky-base');
-  const tails = document.querySelector('body.persona-design.page-home #education > .about-stripe-tails');
-  const heads = document.querySelector('body.persona-design.page-home #home .about-stripe-heads');
+  const tails = document.querySelector('body.golden-design.page-home #education > .about-stripe-tails');
+  const heads = document.querySelector('body.golden-design.page-home #home .about-stripe-heads');
   if (!about || !tails || !CSS.supports?.('clip-path', 'path("M0 0H1V1Z")')) return;
   const images = new Map();
   const load = url => {
@@ -103,16 +103,21 @@ export const firstStripePaint = typeof document !== 'undefined' && (() => {
     return images.get(url);
   };
   let pending = 0;
+  let lastKey = '';
+  let scratchCanvas;
   async function update() {
     pending = 0;
-    const match = getComputedStyle(about).getPropertyValue('--about-sky-mask-image').match(/url\(["']?([^"')]+)["']?\)/);
+    const aboutStyle = getComputedStyle(about);
+    const match = aboutStyle.getPropertyValue('--about-sky-mask-image').match(/url\(["']?([^"')]+)["']?\)/);
     const width = about.offsetWidth;
     // Narrow compositions reserve yellow space below their artwork. Trace
     // the actual mask surface, not the taller section including that reserve.
-    const height = artwork?.offsetHeight || about.offsetHeight;
+    const aboutHeight = about.offsetHeight;
+    const height = artwork?.offsetHeight || aboutHeight;
     if (!match || !width || !height) return;
+    const maskUrl = match[1];
     let image;
-    try { image = await load(match[1]); } catch { return; }
+    try { image = await load(maskUrl); } catch { return; }
     // Match `mask-size: cover; mask-position: center top` on About's mask.
     // Without an intrinsic size the cover geometry is unknown: draw nothing.
     const { naturalWidth, naturalHeight } = image;
@@ -120,13 +125,21 @@ export const firstStripePaint = typeof document !== 'undefined' && (() => {
     const cover = Math.max(width / naturalWidth, height / naturalHeight);
     // Wide desktops fit the reference mask to the section's vertical rhythm.
     // Sample that same fitted surface for the seam, including the title masks.
-    const fittedWidth = parseFloat(getComputedStyle(about).getPropertyValue('--about-mask-width'));
+    const fittedWidth = parseFloat(aboutStyle.getPropertyValue('--about-mask-width'));
     const drawnWidth = fittedWidth ? width * fittedWidth : naturalWidth * cover;
     const drawnHeight = fittedWidth ? height : naturalHeight * cover;
     const scale = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    const headsStage = heads?.offsetParent;
+    const headsHeight = heads?.offsetHeight || 0;
+    const headsLeft = heads && headsStage
+      ? about.getBoundingClientRect().left - headsStage.getBoundingClientRect().left
+      : null;
+    const key = `${maskUrl}|${width}|${height}|${aboutHeight}|${drawnWidth}|${drawnHeight}|${scale}|${headsLeft}|${headsHeight}`;
+    if (key === lastKey) return;
+    lastKey = key;
     // Mask alpha for the rows next to one edge, ordered so the edge is last.
     const edgeRows = (atTop, sampleRows) => {
-      const canvas = document.createElement('canvas');
+      const canvas = scratchCanvas || (scratchCanvas = document.createElement('canvas'));
       canvas.width = Math.ceil(width * scale);
       canvas.height = sampleRows;
       const context = canvas.getContext('2d', { willReadFrequently: true });
@@ -151,9 +164,9 @@ export const firstStripePaint = typeof document !== 'undefined' && (() => {
     };
     // Narrow layouts finish the tails inside About, above Education's growing
     // ribbon. Desktop keeps its existing seam. This also clears on resize.
-    tails.style.top = `${height - about.offsetHeight - 1}px`;
+    tails.style.top = `${height - aboutHeight - 1}px`;
     // Only when the mask really continues below its painted surface.
-    const compact = height < about.offsetHeight - 1;
+    const compact = height < aboutHeight - 1;
     apply(tails, () => drawnHeight > height + 1
       ? stripeTailPath(edgeRows(false, 24), scale, compact
         ? { minLength: 16, maxLength: 64, lengthPerThickness: 3 }
@@ -161,10 +174,9 @@ export const firstStripePaint = typeof document !== 'undefined' && (() => {
     // Heads run up and off the left edge, passing behind the hero's buttons.
     // A taller sample steadies the angle over the longer continuation.
     if (heads) apply(heads, () => {
-      const stage = heads.offsetParent;
-      if (!stage) return '';
-      heads.style.left = `${about.getBoundingClientRect().left - stage.getBoundingClientRect().left}px`;
-      return stripeTailPath(edgeRows(true, 64), scale, { maxDepth: heads.offsetHeight, originY: heads.offsetHeight + 1, direction: -1, exitLeft: true });
+      if (headsLeft === null) return '';
+      heads.style.left = `${headsLeft}px`;
+      return stripeTailPath(edgeRows(true, 64), scale, { maxDepth: headsHeight, originY: headsHeight + 1, direction: -1, exitLeft: true });
     });
   }
   const schedule = () => { if (!pending) pending = requestAnimationFrame(update); };

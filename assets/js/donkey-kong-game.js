@@ -1,7 +1,5 @@
-import { WIDTH, HEIGHT, TICK_RATE, playerGrounded, createMask, createGame, setControl, jump, tick, resetGame, setPaused } from './donkey-kong-engine.js';
+import { WIDTH, HEIGHT, TICK_RATE, FRAME_INTERVAL_MS, playerGrounded, createMask, createGame, setControl, jump, tick, resetGame, setPaused } from './donkey-kong-engine.js';
 import { createViewportLoop } from './viewport-loop.js';
-
-import { FRAME_INTERVAL_MS } from './donkey-kong-sprite.js';
 
 const canvas = document.querySelector('[data-donkey-kong-canvas]');
 if (!canvas) throw new Error('Donkey Kong canvas is missing.');

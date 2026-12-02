@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 const source = readFileSync(new URL('../assets/js/ribbon-menu.js', import.meta.url), 'utf8');
-function setup(reduced = false, viewport = 1440, labels = ['About', 'Experience', 'Projects', 'Contact'], persona = false) {
+function setup(reduced = false, viewport = 1440, labels = ['About', 'Experience', 'Projects', 'Contact'], golden = false) {
   let document;
   const element = (textContent = '') => ({
     getBoundingClientRect() { return { left: viewport - Math.min(480, viewport - 24) - 12, width: Math.min(480, viewport - 24) }; },
@@ -39,7 +39,7 @@ function setup(reduced = false, viewport = 1440, labels = ['About', 'Experience'
     requestAnimationFrame(fn) { frames.set(++id, fn); return id; },
     cancelAnimationFrame(id) { frames.delete(id); }
   };
-  if (persona) runInNewContext(readFileSync(new URL('../assets/themes/persona/ribbon-motion.js', import.meta.url), 'utf8'), context);
+  if (golden) runInNewContext(readFileSync(new URL('../assets/themes/golden/ribbon-motion.js', import.meta.url), 'utf8'), context);
   runInNewContext(source, context);
   const step = (count = 1, interval = 16) => { for (let i = 0; i < count; i++) {
     now += interval; const pending = [...frames.values()]; frames.clear(); pending.forEach(fn => fn(now));
@@ -267,11 +267,11 @@ test('six-link navigation fully reveals every label and reverses cleanly', () =>
   assert.ok(links.every(link => link.style.opacity === 0));
 });
 
-const personaSetup = (reduced = false, viewport = 1440) => setup(reduced, viewport,
+const goldenSetup = (reduced = false, viewport = 1440) => setup(reduced, viewport,
   ['Home', 'About', 'Skills', 'Experience', 'Projects', 'Contact'], true);
 
-test('Persona gathers in 480ms, reveals labels after the ribbons, and exits in 360ms', () => {
-  const { trigger, nav, links, step, frames } = personaSetup();
+test('Golden gathers in 480ms, reveals labels after the ribbons, and exits in 360ms', () => {
+  const { trigger, nav, links, step, frames } = goldenSetup();
   trigger.events.click(); step(1); step(1, 190);
   assert.ok(links.every(link => link.style.opacity === 0));
   step(1, 90);
@@ -292,8 +292,8 @@ test('Persona gathers in 480ms, reveals labels after the ribbons, and exits in 3
   assert.equal(frames.size, 0);
 });
 
-test('Persona rapid reversals preserve the painted frame and settle without invalid geometry', () => {
-  const { trigger, nav, step, finish } = personaSetup();
+test('Golden rapid reversals preserve the painted frame and settle without invalid geometry', () => {
+  const { trigger, nav, step, finish } = goldenSetup();
   trigger.events.click(); step(7);
   const paths = nav.children[0].children;
   for (let i = 0; i < 8; i++) {
@@ -307,8 +307,8 @@ test('Persona rapid reversals preserve the painted frame and settle without inva
   assert.ok(paths.every(p => !/NaN|Infinity/.test(p.attrs.d)));
 });
 
-test('Persona caches settled wave geometry instead of rebuilding it every frame', () => {
-  const { trigger, nav, step, finish } = personaSetup();
+test('Golden caches settled wave geometry instead of rebuilding it every frame', () => {
+  const { trigger, nav, step, finish } = goldenSetup();
   const lobes = nav.children[1].children[0].children[0].children;
   const writes = lobes.map(p => p.attributeWrites);
   trigger.events.click(); finish();
@@ -325,8 +325,8 @@ test('Persona caches settled wave geometry instead of rebuilding it every frame'
     'visible geometry must be refreshed once, then cached through settling');
 });
 
-test('Persona preserves keyboard selection and settles immediately for reduced motion', () => {
-  const { trigger, nav, links, event, motion, frames, step } = personaSetup();
+test('Golden preserves keyboard selection and settles immediately for reduced motion', () => {
+  const { trigger, nav, links, event, motion, frames, step } = goldenSetup();
   trigger.events.keydown(event('ArrowDown')); step(6);
   motion.matches = true; motion.change();
   assert.equal(frames.size, 0);
@@ -338,10 +338,10 @@ test('Persona preserves keyboard selection and settles immediately for reduced m
   assert.equal(nav.inert, true);
 });
 
-test('Persona ribbon position follows elapsed time at 60, 30 and 20fps, including dropped frames', () => {
+test('Golden ribbon position follows elapsed time at 60, 30 and 20fps, including dropped frames', () => {
   const snapshots = [];
   for (const intervals of [[1000 / 60], [1000 / 30], [50], [16, 80, 34, 120]]) {
-    const { trigger, nav, links, step, frames } = personaSetup();
+    const { trigger, nav, links, step, frames } = goldenSetup();
     trigger.events.click(); step();
     const advance = duration => {
       let elapsed = 0, i = 0;

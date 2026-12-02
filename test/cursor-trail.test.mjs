@@ -129,7 +129,7 @@ test('moving between page elements continues, while editable controls and pointe
 });
 
 test('echo overlay preserves native cursors and cannot intercept input or overflow the viewport', () => {
-  const css = readFileSync(new URL('../assets/themes/persona/cursor-trail.css', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../assets/themes/golden/cursor-trail.css', import.meta.url), 'utf8');
   assert.match(css, /pointer-events: none/);
   assert.match(css, /contain: strict/);
   assert.match(css, /overflow: hidden/);
